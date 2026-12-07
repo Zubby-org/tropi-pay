@@ -1,17 +1,17 @@
 openapi: 3.1.0
 
 info:
-  title: FacilPay API
+  title: TropiPay API
   version: 0.1.0
   description: |
-    The FacilPay REST API. This specification is derived from the official
-    `@facilpay/sdk` TypeScript SDK, whose resource modules, request/response
+    The TropiPay REST API. This specification is derived from the official
+    `@tropipay/sdk` TypeScript SDK, whose resource modules, request/response
     types, error classes and documentation are the authoritative reflection
     of API behavior.
 
     ## Authentication
 
-    FacilPay uses API keys for the majority of endpoints. Keys are prefixed
+    TropiPay uses API keys for the majority of endpoints. Keys are prefixed
     with `fp_test_` (sandbox/testnet environment) or `fp_live_` (production
     environment); the prefix selects the environment.
 
@@ -54,15 +54,15 @@ info:
     Recurring payments use an offset-based envelope `{ data, total, limit, offset }`.
   license:
     name: MIT
-    url: https://github.com/facilpay/facilpay-sdk/blob/main/LICENSE
+    url: https://github.com/tropipay/tropipay-sdk/blob/main/LICENSE
   contact:
-    name: FacilPay Support
-    url: https://facilpay.io
-    email: support@facilpay.io
+    name: TropiPay Support
+    url: https://tropipay.io
+    email: support@tropipay.io
 
 servers:
-  - url: https://api.facilpay.io
-    description: FacilPay API. Key prefix (`fp_test_` / `fp_live_`) selects the environment.
+  - url: https://api.tropipay.io
+    description: TropiPay API. Key prefix (`fp_test_` / `fp_live_`) selects the environment.
 
 tags:
   - name: Payments
@@ -847,7 +847,7 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/CreateWebhookParams' }
             example:
-              url: https://example.com/webhooks/facilpay
+              url: https://example.com/webhooks/tropipay
               events: [payment.succeeded, payment.failed]
       responses:
         '201':
@@ -1985,7 +1985,7 @@ components:
       required: [id, url, events, isActive, createdAt, updatedAt]
       properties:
         id: { type: string, example: wh_123 }
-        url: { type: string, format: uri, example: https://example.com/webhooks/facilpay }
+        url: { type: string, format: uri, example: https://example.com/webhooks/tropipay }
         events:
           type: array
           items: { $ref: '#/components/schemas/WebhookEvent' }

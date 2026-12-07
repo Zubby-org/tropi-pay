@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { FacilPayValidationError } from '../errors';
+import { TropiPayValidationError } from '../errors';
 import { Stellar } from './stellar';
 
 type MockHttp = {
@@ -41,9 +41,9 @@ describe('Stellar', () => {
     expect(http.post).toHaveBeenCalledWith('/v1/stellar/assets/trustline', params, undefined);
   });
 
-  it('addTrustline throws FacilPayValidationError when issuer is missing', () => {
+  it('addTrustline throws TropiPayValidationError when issuer is missing', () => {
     expect(() => stellar.addTrustline({ assetCode: 'USDC', issuer: '' })).toThrow(
-      FacilPayValidationError,
+      TropiPayValidationError,
     );
     expect(http.post).not.toHaveBeenCalled();
   });
@@ -55,9 +55,9 @@ describe('Stellar', () => {
     expect(http.delete).toHaveBeenCalledWith('/v1/stellar/assets/trustline', { params });
   });
 
-  it('removeTrustline throws FacilPayValidationError when assetCode is missing', () => {
+  it('removeTrustline throws TropiPayValidationError when assetCode is missing', () => {
     expect(() => stellar.removeTrustline({ assetCode: '', issuer: 'GABC' })).toThrow(
-      FacilPayValidationError,
+      TropiPayValidationError,
     );
     expect(http.delete).not.toHaveBeenCalled();
   });
@@ -81,12 +81,12 @@ describe('Stellar', () => {
     expect(result).toEqual({ id: 'tx_123' });
   });
 
-  it('signTransaction throws FacilPayValidationError without id or signature', () => {
+  it('signTransaction throws TropiPayValidationError without id or signature', () => {
     expect(() => stellar.signTransaction('', { signature: 'sig' })).toThrow(
-      FacilPayValidationError,
+      TropiPayValidationError,
     );
     expect(() => stellar.signTransaction('tx_123', { signature: '' })).toThrow(
-      FacilPayValidationError,
+      TropiPayValidationError,
     );
     expect(http.post).not.toHaveBeenCalled();
   });
@@ -111,12 +111,12 @@ describe('Stellar', () => {
       http as unknown as ConstructorParameters<typeof Stellar>[0],
       'fp_live_abc123',
     );
-    expect(() => live.fundTestnet({ address: 'GABC' })).toThrow(FacilPayValidationError);
+    expect(() => live.fundTestnet({ address: 'GABC' })).toThrow(TropiPayValidationError);
     expect(http.post).not.toHaveBeenCalled();
   });
 
-  it('fundTestnet throws FacilPayValidationError without an address', () => {
-    expect(() => stellar.fundTestnet({ address: '' })).toThrow(FacilPayValidationError);
+  it('fundTestnet throws TropiPayValidationError without an address', () => {
+    expect(() => stellar.fundTestnet({ address: '' })).toThrow(TropiPayValidationError);
     expect(http.post).not.toHaveBeenCalled();
   });
 });

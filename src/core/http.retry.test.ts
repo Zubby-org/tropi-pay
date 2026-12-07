@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpClient } from './http';
-import { FacilPayConnectionError } from './errors';
+import { TropiPayConnectionError } from './errors';
 
 function jsonResponse(status: number, body: unknown, headers: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -163,7 +163,7 @@ describe('HttpClient automatic retries', () => {
     expect(logger.error).toHaveBeenCalledWith(expect.objectContaining({ attempt: 3, status: 500 }));
   });
 
-  it('wraps a request timeout in FacilPayConnectionError', async () => {
+  it('wraps a request timeout in TropiPayConnectionError', async () => {
     const fetch = vi.fn(
       (_url: string, init?: RequestInit) =>
         new Promise<Response>((_resolve, reject) => {
@@ -179,7 +179,7 @@ describe('HttpClient automatic retries', () => {
     });
 
     const pending = http.request({ path: '/payments' });
-    const assertion = expect(pending).rejects.toBeInstanceOf(FacilPayConnectionError);
+    const assertion = expect(pending).rejects.toBeInstanceOf(TropiPayConnectionError);
     await vi.advanceTimersByTimeAsync(1_000);
     await assertion;
     expect(fetch).toHaveBeenCalledTimes(1);

@@ -85,12 +85,12 @@ export class ApiKeysResource {
    * @param params - Key name, environment, scopes and optional IP allowlist.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The created key, including the one-time plaintext `key`.
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `401` without a user JWT, `422` invalid scopes).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `401` without a user JWT, `422` invalid scopes).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const apiKey = await facilpay.apiKeys.create({
+   * const apiKey = await tropipay.apiKeys.create({
    *   name: 'Checkout server',
    *   environment: 'test',
    *   scopes: ['payments:write'],
@@ -114,12 +114,12 @@ export class ApiKeysResource {
    *
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns Every API key of the account (without plaintext secrets).
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `401` without a user JWT).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `401` without a user JWT).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const keys = await facilpay.apiKeys.list();
+   * const keys = await tropipay.apiKeys.list();
    * ```
    */
   list(options?: ResourceRequestOptions): Promise<ApiKey[]> {
@@ -138,12 +138,12 @@ export class ApiKeysResource {
    * @param id - API key id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The API key (without its plaintext secret).
-   * @throws {FacilPayAPIError} When the key does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the key does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const apiKey = await facilpay.apiKeys.retrieve('key_123');
+   * const apiKey = await tropipay.apiKeys.retrieve('key_123');
    * ```
    */
   retrieve(id: string, options?: ResourceRequestOptions): Promise<ApiKey> {
@@ -163,12 +163,12 @@ export class ApiKeysResource {
    * @param params - Fields to change.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The updated API key.
-   * @throws {FacilPayAPIError} When the key does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the key does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.apiKeys.update('key_123', { allowedIps: ['203.0.113.10'] });
+   * await tropipay.apiKeys.update('key_123', { allowedIps: ['203.0.113.10'] });
    * ```
    */
   update(
@@ -193,12 +193,12 @@ export class ApiKeysResource {
    * @param id - API key id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The revoked API key, with `revokedAt` set.
-   * @throws {FacilPayAPIError} When the key does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the key does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.apiKeys.revoke('key_123');
+   * await tropipay.apiKeys.revoke('key_123');
    * ```
    */
   revoke(id: string, options?: ResourceRequestOptions): Promise<ApiKey> {
@@ -218,12 +218,12 @@ export class ApiKeysResource {
    * @param id - API key id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The API key with its new one-time plaintext `key`.
-   * @throws {FacilPayAPIError} When the key does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the key does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const { key } = await facilpay.apiKeys.rotate('key_123');
+   * const { key } = await tropipay.apiKeys.rotate('key_123');
    * ```
    */
   rotate(id: string, options?: ResourceRequestOptions): Promise<ApiKey> {
@@ -243,12 +243,12 @@ export class ApiKeysResource {
    * @param params - Optional `from`/`to` range and bucket `interval`.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns Request counts for the key over the requested period.
-   * @throws {FacilPayAPIError} When the key does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the key does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const usage = await facilpay.apiKeys.usage('key_123', { interval: 'day' });
+   * const usage = await tropipay.apiKeys.usage('key_123', { interval: 'day' });
    * console.log(usage.totalRequests);
    * ```
    */

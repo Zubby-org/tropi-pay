@@ -1,6 +1,6 @@
 import type { HttpClient } from '../core/http';
 import { paginate, type PagePromise } from '../core/pagination';
-import { FacilPayError } from '../errors';
+import { TropiPayError } from '../errors';
 import type { ResourceRequestOptions } from './request-options';
 
 export type RecurringInterval = 'daily' | 'weekly' | 'monthly' | 'yearly';
@@ -69,7 +69,7 @@ function mapStateTransitionError(action: 'pause' | 'resume' | 'cancel', error: u
   if (status === 409 || /state|transition|status/i.test(message)) {
     const key = `${action}:${(error as { currentStatus?: string })?.currentStatus ?? ''}`;
     const mapped = STATE_TRANSITION_MESSAGES[key];
-    throw new FacilPayError(
+    throw new TropiPayError(
       mapped ?? message ?? `Cannot ${action} recurring payment in its current state.`,
       { code: 'recurring_payment_invalid_state' },
     );
@@ -88,12 +88,12 @@ export class RecurringPaymentsResource {
    * @param params - Customer, amount, currency, interval and optional trial/start date.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The created recurring payment.
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `422` invalid interval).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `422` invalid interval).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const subscription = await facilpay.recurringPayments.create({
+   * const subscription = await tropipay.recurringPayments.create({
    *   customerId: 'cus_123',
    *   amount: 9.99,
    *   currency: 'USD',
@@ -119,12 +119,12 @@ export class RecurringPaymentsResource {
    *
    * @param params - Optional `customerId`/`status` filters and page size (`limit`).
    * @returns A page of recurring payments that can be iterated across all pages.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * for await (const subscription of facilpay.recurringPayments.list({ status: 'active' })) {
+   * for await (const subscription of tropipay.recurringPayments.list({ status: 'active' })) {
    *   console.log(subscription.id);
    * }
    * ```
@@ -150,12 +150,12 @@ export class RecurringPaymentsResource {
    * @param id - Recurring payment id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The recurring payment.
-   * @throws {FacilPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const subscription = await facilpay.recurringPayments.retrieve('rp_123');
+   * const subscription = await tropipay.recurringPayments.retrieve('rp_123');
    * ```
    */
   retrieve(id: string, options?: ResourceRequestOptions): Promise<RecurringPayment> {
@@ -175,12 +175,12 @@ export class RecurringPaymentsResource {
    * @param params - Fields to change.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The updated recurring payment.
-   * @throws {FacilPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.recurringPayments.update('rp_123', { amount: 12.99 });
+   * await tropipay.recurringPayments.update('rp_123', { amount: 12.99 });
    * ```
    */
   update(
@@ -204,13 +204,13 @@ export class RecurringPaymentsResource {
    * @param id - Recurring payment id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The paused recurring payment.
-   * @throws {FacilPayError} With code `recurring_payment_invalid_state` when the current status does not allow this transition.
-   * @throws {FacilPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayError} With code `recurring_payment_invalid_state` when the current status does not allow this transition.
+   * @throws {TropiPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.recurringPayments.pause('rp_123');
+   * await tropipay.recurringPayments.pause('rp_123');
    * ```
    */
   pause(id: string, options?: ResourceRequestOptions): Promise<RecurringPayment> {
@@ -225,13 +225,13 @@ export class RecurringPaymentsResource {
    * @param id - Recurring payment id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The resumed recurring payment.
-   * @throws {FacilPayError} With code `recurring_payment_invalid_state` when the current status does not allow this transition.
-   * @throws {FacilPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayError} With code `recurring_payment_invalid_state` when the current status does not allow this transition.
+   * @throws {TropiPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.recurringPayments.resume('rp_123');
+   * await tropipay.recurringPayments.resume('rp_123');
    * ```
    */
   resume(id: string, options?: ResourceRequestOptions): Promise<RecurringPayment> {
@@ -246,13 +246,13 @@ export class RecurringPaymentsResource {
    * @param id - Recurring payment id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The cancelled recurring payment.
-   * @throws {FacilPayError} With code `recurring_payment_invalid_state` when the current status does not allow this transition.
-   * @throws {FacilPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayError} With code `recurring_payment_invalid_state` when the current status does not allow this transition.
+   * @throws {TropiPayAPIError} When the recurring payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.recurringPayments.cancel('rp_123');
+   * await tropipay.recurringPayments.cancel('rp_123');
    * ```
    */
   cancel(id: string, options?: ResourceRequestOptions): Promise<RecurringPayment> {

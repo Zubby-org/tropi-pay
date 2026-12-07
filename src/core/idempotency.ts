@@ -1,4 +1,4 @@
-import { FacilPayValidationError } from './errors';
+import { TropiPayValidationError } from './errors';
 
 const IDEMPOTENCY_KEY_PATTERN = /^[A-Za-z0-9-_.]{1,255}$/;
 
@@ -30,11 +30,11 @@ export function generateIdempotencyKey(): string {
  * Validate a user-provided idempotency key against the API rules:
  * 1-255 characters matching `[A-Za-z0-9-_.]`.
  *
- * Throws {@link FacilPayValidationError} before any request is made.
+ * Throws {@link TropiPayValidationError} before any request is made.
  */
 export function validateIdempotencyKey(key: string): string {
   if (typeof key !== 'string' || !IDEMPOTENCY_KEY_PATTERN.test(key)) {
-    throw new FacilPayValidationError(
+    throw new TropiPayValidationError(
       'Invalid Idempotency-Key: must be 1-255 characters matching [A-Za-z0-9-_.]',
       { code: 'invalid_idempotency_key' },
     );

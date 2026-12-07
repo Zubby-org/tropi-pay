@@ -80,12 +80,12 @@ export class PaymentLinksResource {
    *
    * @param params - Amount, currency, optional description and expiry.
    * @returns The created payment link.
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `422` invalid amount or currency).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `422` invalid amount or currency).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const link = await facilpay.paymentLinks.create({
+   * const link = await tropipay.paymentLinks.create({
    *   amount: 25,
    *   currency: 'USD',
    *   expiresAt: new Date(Date.now() + 86_400_000),
@@ -107,16 +107,16 @@ export class PaymentLinksResource {
    *
    * @param params - Optional `page`, `limit`, `sortBy` and `sortOrder`.
    * @returns A `PagePromise` of payment links.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * for await (const link of facilpay.paymentLinks.list({ sortBy: 'createdAt', sortOrder: 'desc' })) {
+   * for await (const link of tropipay.paymentLinks.list({ sortBy: 'createdAt', sortOrder: 'desc' })) {
    *   console.log(link.id);
    * }
    *
-   * const all = await facilpay.paymentLinks.list().toArray();
+   * const all = await tropipay.paymentLinks.list().toArray();
    * ```
    */
   list(params: ListPaymentLinksParams = {}): PagePromise<PaymentLink> {
@@ -136,12 +136,12 @@ export class PaymentLinksResource {
    * @param token - Payment link token.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The payment link.
-   * @throws {FacilPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const link = await facilpay.paymentLinks.retrieve('plk_tok_123');
+   * const link = await tropipay.paymentLinks.retrieve('plk_tok_123');
    * ```
    */
   retrieve(token: string, options?: ResourceRequestOptions): Promise<PaymentLink> {
@@ -161,12 +161,12 @@ export class PaymentLinksResource {
    * @param params - Fields to change.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The updated payment link.
-   * @throws {FacilPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.paymentLinks.update('plk_123', { description: 'Spring sale' });
+   * await tropipay.paymentLinks.update('plk_123', { description: 'Spring sale' });
    * ```
    */
   update(
@@ -193,12 +193,12 @@ export class PaymentLinksResource {
    * @param id - Payment link id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The deactivated payment link (`active: false`).
-   * @throws {FacilPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.paymentLinks.deactivate('plk_123');
+   * await tropipay.paymentLinks.deactivate('plk_123');
    * ```
    */
   deactivate(id: string, options?: ResourceRequestOptions): Promise<PaymentLink> {
@@ -218,12 +218,12 @@ export class PaymentLinksResource {
    * @param params - Optional payer details forwarded to the API.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The redeemed payment link.
-   * @throws {FacilPayAPIError} When the link does not exist (`404`), is inactive or expired.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the link does not exist (`404`), is inactive or expired.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.paymentLinks.redeem('plk_tok_123', { payerEmail: 'buyer@example.com' });
+   * await tropipay.paymentLinks.redeem('plk_tok_123', { payerEmail: 'buyer@example.com' });
    * ```
    */
   redeem(
@@ -247,12 +247,12 @@ export class PaymentLinksResource {
    * @param token - Payment link token.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The token and the URL encoded in the QR code.
-   * @throws {FacilPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment link does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const { url } = await facilpay.paymentLinks.getQrCode('plk_tok_123');
+   * const { url } = await tropipay.paymentLinks.getQrCode('plk_tok_123');
    * ```
    */
   getQrCode(token: string, options?: ResourceRequestOptions): Promise<QrCodeResponse> {
@@ -272,7 +272,7 @@ export class PaymentLinksResource {
    *
    * @example
    * ```ts
-   * const url = facilpay.paymentLinks.getCheckoutUrl('plk_tok_123');
+   * const url = tropipay.paymentLinks.getCheckoutUrl('plk_tok_123');
    * ```
    */
   getCheckoutUrl(token: string): string {

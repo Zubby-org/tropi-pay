@@ -21,7 +21,7 @@ describe('PaymentLinksResource', () => {
 
   beforeEach(() => {
     http = createMockHttp();
-    links = new PaymentLinksResource(http as never, 'https://pay.facilpay.io');
+    links = new PaymentLinksResource(http as never, 'https://pay.tropipay.io');
   });
 
   it('create posts to /v1/payment-links', async () => {
@@ -114,10 +114,10 @@ describe('PaymentLinksResource', () => {
 
   describe('checkoutUrl', () => {
     it('builds the checkout URL for test and live base URLs', () => {
-      const test = new PaymentLinksResource(http as never, 'https://pay-test.facilpay.io');
-      const live = new PaymentLinksResource(http as never, 'https://pay.facilpay.io');
-      expect(test.checkoutUrl('tok_123')).toBe('https://pay-test.facilpay.io/pay/tok_123');
-      expect(live.checkoutUrl('tok_123')).toBe('https://pay.facilpay.io/pay/tok_123');
+      const test = new PaymentLinksResource(http as never, 'https://pay-test.tropipay.io');
+      const live = new PaymentLinksResource(http as never, 'https://pay.tropipay.io');
+      expect(test.checkoutUrl('tok_123')).toBe('https://pay-test.tropipay.io/pay/tok_123');
+      expect(live.checkoutUrl('tok_123')).toBe('https://pay.tropipay.io/pay/tok_123');
     });
 
     it('supports custom base URLs and strips trailing slashes', () => {
@@ -127,7 +127,7 @@ describe('PaymentLinksResource', () => {
 
     it('embeds the token verbatim', () => {
       expect(links.checkoutUrl('tok_abc-123_XYZ')).toBe(
-        'https://pay.facilpay.io/pay/tok_abc-123_XYZ',
+        'https://pay.tropipay.io/pay/tok_abc-123_XYZ',
       );
     });
   });

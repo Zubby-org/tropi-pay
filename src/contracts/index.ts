@@ -1,8 +1,8 @@
-export { PaymentContract, FacilPayContractError, FACILPAY_CONTRACT_ERRORS } from './payment';
+export { PaymentContract, TropiPayContractError, TROPIPAY_CONTRACT_ERRORS } from './payment';
 export type {
   CancelPaymentParams,
   CreatePaymentParams,
-  FacilPayNetwork,
+  TropiPayNetwork,
   Payment,
   PaymentContractOptions,
   PayInstallmentParams,

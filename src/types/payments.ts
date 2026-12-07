@@ -1,7 +1,7 @@
 /**
  * Payment-related types shared across the SDK.
  *
- * These mirror the DTOs exposed by the FacilPay API payments module.
+ * These mirror the DTOs exposed by the TropiPay API payments module.
  */
 
 export interface Payment {

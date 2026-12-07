@@ -2,26 +2,26 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: facilpay
-      POSTGRES_PASSWORD: facilpay
-      POSTGRES_DB: facilpay_test
+      POSTGRES_USER: tropipay
+      POSTGRES_PASSWORD: tropipay
+      POSTGRES_DB: tropipay_test
     ports:
       - '5432:5432'
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U facilpay -d facilpay_test']
+      test: ['CMD-SHELL', 'pg_isready -U tropipay -d tropipay_test']
       interval: 5s
       timeout: 5s
       retries: 10
     volumes:
-      - facilpay_pgdata:/var/lib/postgresql/data
+      - tropipay_pgdata:/var/lib/postgresql/data
 
-  facilpay-api:
-    image: facilpay/facilpay-api:${FACILPAY_API_TAG:-latest}
+  tropipay-api:
+    image: tropipay/tropipay-api:${TROPIPAY_API_TAG:-latest}
     depends_on:
       postgres:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://facilpay:facilpay@postgres:5432/facilpay_test
+      DATABASE_URL: postgres://tropipay:tropipay@postgres:5432/tropipay_test
       NODE_ENV: test
       PORT: '4000'
       JWT_SECRET: integration-test-secret
@@ -37,4 +37,4 @@ services:
       retries: 20
 
 volumes:
-  facilpay_pgdata:
+  tropipay_pgdata:

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { FacilPay } from '../src/client';
+import { TropiPay } from '../src/client';
 import { HttpClient } from '../src/core/http';
 
 function okFetch() {
@@ -18,11 +18,11 @@ function authHeader(fetchMock: ReturnType<typeof vi.fn>): string | null {
 }
 
 describe('Authorization header scheme', () => {
-  it('FacilPay sends exactly `ApiKey <key>`', async () => {
+  it('TropiPay sends exactly `ApiKey <key>`', async () => {
     const fetchMock = okFetch();
     vi.stubGlobal('fetch', fetchMock);
     try {
-      const client = new FacilPay({ apiKey: 'fp_test_abc123' });
+      const client = new TropiPay({ apiKey: 'fp_test_abc123' });
       await client.request({ method: 'GET', path: '/ping' });
       expect(authHeader(fetchMock)).toBe('ApiKey fp_test_abc123');
     } finally {

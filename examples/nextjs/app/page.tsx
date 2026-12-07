@@ -3,7 +3,7 @@ import { createPayment } from './actions';
 export default function HomePage() {
   return (
     <main>
-      <h1>FacilPay checkout</h1>
+      <h1>TropiPay checkout</h1>
       <p>Create a test payment through the server action.</p>
       <form action={createPayment}>
         <label htmlFor="amount">Amount (USD)</label>{' '}

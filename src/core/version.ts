@@ -9,7 +9,7 @@ export const VERSION = '0.1.0';
 
 /**
  * Best-effort runtime identifier used in the `User-Agent` /
- * `X-FacilPay-Client` headers, e.g. `facilpay-sdk-js/0.1.0 (node)`.
+ * `X-TropiPay-Client` headers, e.g. `tropipay-sdk-js/0.1.0 (node)`.
  */
 export function detectRuntime(): string {
   const g = globalThis as Record<string, unknown>;
@@ -46,5 +46,5 @@ export function detectRuntime(): string {
  * Builds the client identifier sent on every request.
  */
 export function clientUserAgent(version: string = VERSION): string {
-  return `facilpay-sdk-js/${version} (${detectRuntime()})`;
+  return `tropipay-sdk-js/${version} (${detectRuntime()})`;
 }

@@ -6,9 +6,9 @@ import type { Payment, Refund } from '../types';
 export type MultisigTransaction = StellarTransaction;
 
 /**
- * The delivery envelope sent by facilpay-api for every webhook delivery.
+ * The delivery envelope sent by tropipay-api for every webhook delivery.
  *
- * Field names verified against a real delivery captured from facilpay-api:
+ * Field names verified against a real delivery captured from tropipay-api:
  * {
  *   "id": "evt_01H...",
  *   "type": "payment.completed",
@@ -28,7 +28,7 @@ export interface WebhookEnvelope<TType extends string, TData> {
 }
 
 /**
- * Source-of-truth webhook event catalog, aligned with facilpay-api.
+ * Source-of-truth webhook event catalog, aligned with tropipay-api.
  *
  * Every event name that an endpoint can subscribe to lives here. Both
  * {@link WebhookEventType} and `CreateWebhookParams.events` derive from this
@@ -59,7 +59,7 @@ export interface WebhookEventCatalog {
 /** All supported webhook event type literals, derived from the catalog. */
 export type WebhookEventType = keyof WebhookEventCatalog;
 
-/** Synthetic event used by facilpay-api to validate an endpoint. */
+/** Synthetic event used by tropipay-api to validate an endpoint. */
 export interface TestEventData {
   message: string;
 }
@@ -130,7 +130,7 @@ export type TestEvent = WebhookEnvelope<'test', TestEventData>;
  *
  * `switch (event.type)` narrows `event.data` automatically.
  */
-export type FacilPayEvent =
+export type TropiPayEvent =
   | PaymentCreatedEvent
   | PaymentCompletedEvent
   | PaymentFailedEvent
@@ -164,7 +164,7 @@ export type DeprecatedWebhookEventType =
   | 'dispute.created';
 
 /**
- * Type guard narrowing a {@link FacilPayEvent} to a specific event type.
+ * Type guard narrowing a {@link TropiPayEvent} to a specific event type.
  *
  * ```ts
  * if (isEventType(event, 'refund.issued')) {
@@ -173,8 +173,8 @@ export type DeprecatedWebhookEventType =
  * ```
  */
 export function isEventType<TType extends WebhookEventType>(
-  event: FacilPayEvent,
+  event: TropiPayEvent,
   type: TType,
-): event is Extract<FacilPayEvent, { type: TType }> {
+): event is Extract<TropiPayEvent, { type: TType }> {
   return event.type === type;
 }

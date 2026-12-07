@@ -1,8 +1,8 @@
 import { expectTypeOf } from 'expect-type';
-import type { FacilPayEvent, WebhookEventType } from './events';
+import type { TropiPayEvent, WebhookEventType } from './events';
 import { isEventType } from './events';
 
-declare const event: FacilPayEvent;
+declare const event: TropiPayEvent;
 
 // Narrowing via switch works without casts.
 switch (event.type) {

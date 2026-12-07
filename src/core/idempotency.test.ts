@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FacilPayError, FacilPayValidationError } from './errors';
+import { TropiPayError, TropiPayValidationError } from './errors';
 import { generateIdempotencyKey, validateIdempotencyKey } from './idempotency';
 
 describe('validateIdempotencyKey', () => {
@@ -7,19 +7,19 @@ describe('validateIdempotencyKey', () => {
     expect(validateIdempotencyKey('abc-123_XYZ.9')).toBe('abc-123_XYZ.9');
   });
 
-  it('throws FacilPayValidationError with a code for an invalid key', () => {
+  it('throws TropiPayValidationError with a code for an invalid key', () => {
     try {
       validateIdempotencyKey('not valid!');
       expect.unreachable();
     } catch (error) {
-      expect(error).toBeInstanceOf(FacilPayValidationError);
-      expect(error).toBeInstanceOf(FacilPayError);
-      expect((error as FacilPayValidationError).code).toBe('invalid_idempotency_key');
+      expect(error).toBeInstanceOf(TropiPayValidationError);
+      expect(error).toBeInstanceOf(TropiPayError);
+      expect((error as TropiPayValidationError).code).toBe('invalid_idempotency_key');
     }
   });
 
   it('throws for an empty key', () => {
-    expect(() => validateIdempotencyKey('')).toThrow(FacilPayValidationError);
+    expect(() => validateIdempotencyKey('')).toThrow(TropiPayValidationError);
   });
 });
 

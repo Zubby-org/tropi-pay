@@ -1,16 +1,16 @@
-import { createWebhookHandler } from '@facilpay/sdk';
+import { createWebhookHandler } from '@tropipay/sdk';
 
 export const runtime = 'nodejs';
 
 /**
- * POST /api/webhooks/facilpay
+ * POST /api/webhooks/tropipay
  *
- * FacilPay delivers signed webhook events here. createWebhookHandler reads
+ * TropiPay delivers signed webhook events here. createWebhookHandler reads
  * the raw body, verifies the HMAC signature, and dispatches to the matching
  * handler — returning 400 on a bad signature and 500 if a handler throws.
  */
 export const POST = createWebhookHandler({
-  secret: process.env.FACILPAY_WEBHOOK_SECRET!,
+  secret: process.env.TROPIPAY_WEBHOOK_SECRET!,
   on: {
     'payment.completed': async (event) => {
       // event.data is typed as Payment — no cast needed.

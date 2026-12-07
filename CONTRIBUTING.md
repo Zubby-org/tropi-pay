@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for your interest in contributing to the FacilPay SDK!
+Thanks for your interest in contributing to the TropiPay SDK!
 
 ## Prerequisites
 
@@ -16,8 +16,8 @@ Thanks for your interest in contributing to the FacilPay SDK!
 1. Fork and clone the repository:
 
    ```bash
-   git clone https://github.com/<your-username>/facilpay-sdk.git
-   cd facilpay-sdk
+   git clone https://github.com/<your-username>/tropipay-sdk.git
+   cd tropipay-sdk
    ```
 
 2. Install dependencies:
@@ -71,9 +71,9 @@ npm run test:coverage            # with a coverage report in coverage/
 ### Integration tests
 
 The integration suite in `test/integration/` runs the SDK against a real
-facilpay-api and PostgreSQL started from
+tropipay-api and PostgreSQL started from
 [`test/integration/docker-compose.yml`](test/integration/docker-compose.yml).
-It is skipped automatically when `FACILPAY_API_KEY` is not set, so `npm test`
+It is skipped automatically when `TROPIPAY_API_KEY` is not set, so `npm test`
 stays hermetic.
 
 To run it locally:
@@ -85,7 +85,7 @@ To run it locally:
    docker compose -f test/integration/docker-compose.yml up -d --wait
    ```
 
-   Set `FACILPAY_API_TAG` to test against a specific facilpay-api image tag.
+   Set `TROPIPAY_API_TAG` to test against a specific tropipay-api image tag.
 
 2. Create a test API key (`fp_test_...`) against that API. The helper in
    [`test/integration/setup.ts`](test/integration/setup.ts) shows the exact
@@ -95,7 +95,7 @@ To run it locally:
 3. Run the suite with the key:
 
    ```bash
-   FACILPAY_API_KEY=fp_test_... FACILPAY_BASE_URL=http://localhost:4000 \
+   TROPIPAY_API_KEY=fp_test_... TROPIPAY_BASE_URL=http://localhost:4000 \
      npx vitest run test/integration
    ```
 
@@ -189,18 +189,18 @@ Resources wrap one area of the `/v1` API (for example `payments` or
 
 ## Regenerating API types
 
-The SDK's request/response types are generated from the facilpay-api OpenAPI
+The SDK's request/response types are generated from the tropipay-api OpenAPI
 (Swagger) document so the SDK and the API stay in sync. The generated file is
 committed at `src/types/generated.ts`.
 
 ### 1. Obtain the OpenAPI document
 
-facilpay-api exposes its OpenAPI JSON at `/docs-json` when the server is
+tropipay-api exposes its OpenAPI JSON at `/docs-json` when the server is
 running. Either point the generator at a running instance or at a saved copy of
 the document:
 
 ```bash
-# From a running facilpay-api instance
+# From a running tropipay-api instance
 curl http://localhost:3000/docs-json -o openapi.json
 ```
 

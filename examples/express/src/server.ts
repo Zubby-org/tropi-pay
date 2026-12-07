@@ -1,25 +1,25 @@
 import 'dotenv/config';
 import express from 'express';
-import { FacilPay, createWebhookHandler } from '@facilpay/sdk';
+import { TropiPay, createWebhookHandler } from '@tropipay/sdk';
 
-const apiKey = process.env.FACILPAY_API_KEY;
+const apiKey = process.env.TROPIPAY_API_KEY;
 if (!apiKey?.startsWith('fp_test_')) {
-  throw new Error('Set FACILPAY_API_KEY to an fp_test_ key in examples/express/.env.');
+  throw new Error('Set TROPIPAY_API_KEY to an fp_test_ key in examples/express/.env.');
 }
 
-const webhookSecret = process.env.FACILPAY_WEBHOOK_SECRET;
+const webhookSecret = process.env.TROPIPAY_WEBHOOK_SECRET;
 if (!webhookSecret) {
-  throw new Error('Set FACILPAY_WEBHOOK_SECRET in examples/express/.env.');
+  throw new Error('Set TROPIPAY_WEBHOOK_SECRET in examples/express/.env.');
 }
 
-const facilpay = new FacilPay({
+const tropipay = new TropiPay({
   apiKey,
-  baseUrl: process.env.FACILPAY_BASE_URL ?? 'http://localhost:4000',
+  baseUrl: process.env.TROPIPAY_BASE_URL ?? 'http://localhost:4000',
 });
 const app = express();
 
 /**
- * POST /webhooks/facilpay
+ * POST /webhooks/tropipay
  *
  * createWebhookHandler.express reads the raw Buffer body delivered by
  * express.raw(), verifies the HMAC signature, and dispatches to the matching
@@ -27,7 +27,7 @@ const app = express();
  * never accidentally parses the body before signature verification.
  */
 app.post(
-  '/webhooks/facilpay',
+  '/webhooks/tropipay',
   express.raw({ type: 'application/json' }),
   createWebhookHandler.express({
     secret: webhookSecret,
@@ -45,12 +45,12 @@ app.post(
 
 app.get('/', async (_req, res) => {
   try {
-    const payment = await facilpay.payments.create({
+    const payment = await tropipay.payments.create({
       amount: 19.99,
       currency: 'USD',
       description: 'Express QR checkout example',
     });
-    const qr = await facilpay.payments.getQrCode(payment.id, { format: 'png' });
+    const qr = await tropipay.payments.getQrCode(payment.id, { format: 'png' });
     const image =
       typeof qr === 'string' ? qr : `data:image/png;base64,${Buffer.from(qr).toString('base64')}`;
 
@@ -58,7 +58,7 @@ app.get('/', async (_req, res) => {
 <html lang="en">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FacilPay Express Checkout</title>
+  <title>TropiPay Express Checkout</title>
   <body style="font: 16px system-ui; max-width: 32rem; margin: 4rem auto; text-align: center;">
     <h1>Scan to pay $19.99</h1>
     <img src="${image}" alt="Payment QR code" width="280" height="280">

@@ -1,7 +1,7 @@
 /**
- * Shared API types for the FacilPay SDK.
+ * Shared API types for the TropiPay SDK.
  *
- * The low-level request/response shapes are generated from the facilpay-api
+ * The low-level request/response shapes are generated from the tropipay-api
  * OpenAPI (Swagger) document into `./generated.ts` via `npm run generate:types`.
  * This module re-exports those generated types and exposes hand-written,
  * ergonomic aliases that the SDK's resource methods consume.
@@ -17,7 +17,7 @@ type Schemas = components['schemas'];
  * Payment lifecycle status.
  *
  * Kept as an explicit string-literal union so the SDK and API cannot drift on
- * enum values. Must stay in sync with the `PaymentStatus` enum in facilpay-api.
+ * enum values. Must stay in sync with the `PaymentStatus` enum in tropipay-api.
  */
 export type PaymentStatus =
   | 'PENDING'

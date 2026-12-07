@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export const metadata = {
-  title: 'FacilPay Next.js Example',
+  title: 'TropiPay Next.js Example',
   description: 'Test payment creation and webhook verification.',
 };
 

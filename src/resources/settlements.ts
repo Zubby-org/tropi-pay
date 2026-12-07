@@ -4,7 +4,7 @@ import type { PaginationParams } from '../types';
 import type { ResourceRequestOptions } from './request-options';
 
 /**
- * Status of a settlement batch as returned by the FacilPay API.
+ * Status of a settlement batch as returned by the TropiPay API.
  */
 export type SettlementStatus = 'PENDING' | 'PAID' | 'FAILED' | 'CANCELLED';
 
@@ -57,7 +57,7 @@ export interface ListSettlementsParams extends PaginationParams {
  * Merchants can list payout batches and reconcile them against their bank
  * or Stellar account, and retrieve a single batch by id.
  *
- * Exposed as `facilpay.settlements`.
+ * Exposed as `tropipay.settlements`.
  */
 export class SettlementsResource {
   constructor(private readonly client: HttpClient) {}
@@ -73,12 +73,12 @@ export class SettlementsResource {
    * @param params - Optional pagination plus `status`, `from`/`to` date range
    *   and `currency` filters.
    * @returns A page of settlements that can be iterated across all pages.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
-   * for await (const settlement of facilpay.settlements.list({
+   * for await (const settlement of tropipay.settlements.list({
    *   status: 'PAID',
    *   from: '2026-01-01',
    *   to: '2026-01-31',
@@ -104,13 +104,13 @@ export class SettlementsResource {
    * @param id - Settlement id.
    * @param options - Per-request options (headers, signal, timeout, ...).
    * @returns The settlement batch.
-   * @throws {FacilPayAPIError} When the settlement does not exist (`404`) or
+   * @throws {TropiPayAPIError} When the settlement does not exist (`404`) or
    *   the request fails.
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
-   * const settlement = await facilpay.settlements.retrieve('stl_123');
+   * const settlement = await tropipay.settlements.retrieve('stl_123');
    * ```
    */
   retrieve(id: string, options?: ResourceRequestOptions): Promise<Settlement> {

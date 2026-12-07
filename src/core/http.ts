@@ -1,4 +1,4 @@
-import { FacilPayConnectionError, FacilPayError, createApiError } from './errors';
+import { TropiPayConnectionError, TropiPayError, createApiError } from './errors';
 import { detectRuntime, VERSION, clientUserAgent } from './version';
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE' | 'HEAD' | 'OPTIONS';
@@ -84,7 +84,7 @@ export interface HttpResponse<T> {
   correlationId?: string;
 }
 
-export const DEFAULT_BASE_URL = 'https://api.facilpay.io';
+export const DEFAULT_BASE_URL = 'https://api.tropipay.io';
 const DEFAULT_TIMEOUT = 30_000;
 const DEFAULT_MAX_RETRIES = 2;
 const INITIAL_RETRY_DELAY_MS = 250;
@@ -145,7 +145,7 @@ function getEnvironmentLogger(): Logger | undefined {
   const g = globalThis as typeof globalThis & {
     process?: { env?: Record<string, string | undefined> };
   };
-  if (detectRuntime() !== 'node' || g.process?.env?.FACILPAY_LOG !== 'debug') return undefined;
+  if (detectRuntime() !== 'node' || g.process?.env?.TROPIPAY_LOG !== 'debug') return undefined;
   return console;
 }
 
@@ -314,7 +314,7 @@ export class HttpClient {
       ...(rawBody ? {} : { 'Content-Type': 'application/json' }),
       Accept: 'application/json',
       'User-Agent': clientUserAgent(this.version),
-      'X-FacilPay-Client': clientUserAgent(this.version),
+      'X-TropiPay-Client': clientUserAgent(this.version),
       ...this.defaultHeaders,
       ...extra,
     };
@@ -438,7 +438,7 @@ export class HttpClient {
             await sleep(delayMs, signal);
             continue;
           }
-          throw new FacilPayError(
+          throw new TropiPayError(
             `Request failed with status ${response.status}`,
             response.status,
             responseBody,
@@ -462,7 +462,7 @@ export class HttpClient {
         cleanupAttempt();
         return { data, status: response.status, headers: response.headers, requestId, correlationId: responseCorrelationId };
       } catch (error) {
-        if (error instanceof FacilPayError) {
+        if (error instanceof TropiPayError) {
           this.logRequest('error', {
             method,
             path,
@@ -502,12 +502,12 @@ export class HttpClient {
         });
         cleanupAttempt();
         if (timedOut) {
-          throw new FacilPayConnectionError(`Request timed out after ${timeout}ms`, error);
+          throw new TropiPayConnectionError(`Request timed out after ${timeout}ms`, error);
         }
         if (error instanceof Error && error.name === 'AbortError') {
-          throw new FacilPayConnectionError('Request was aborted', error);
+          throw new TropiPayConnectionError('Request was aborted', error);
         }
-        throw new FacilPayConnectionError('Network request failed', error);
+        throw new TropiPayConnectionError('Network request failed', error);
       }
     }
   }

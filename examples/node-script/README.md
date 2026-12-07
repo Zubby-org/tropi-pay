@@ -4,7 +4,7 @@ Lists payments across all pages using the SDK's async iterator.
 
 ## Run
 
-Start a local `facilpay-api` on port 4000, then configure an `fp_test_` key:
+Start a local `tropipay-api` on port 4000, then configure an `fp_test_` key:
 
 ```sh
 cp .env.example .env

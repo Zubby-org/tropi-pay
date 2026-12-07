@@ -1,7 +1,7 @@
 import type { HttpClient } from '../core/http';
 import type { ResourceRequestOptions } from './request-options';
 
-/** A currency or payment asset supported by FacilPay. */
+/** A currency or payment asset supported by TropiPay. */
 export interface Currency {
   /** Currency or asset code, such as `USD` or `USDC`. */
   code: string;
@@ -16,9 +16,9 @@ export interface Currency {
 }
 
 /**
- * List currencies and assets supported by FacilPay.
+ * List currencies and assets supported by TropiPay.
  *
- * Exposed as `facilpay.currencies`.
+ * Exposed as `tropipay.currencies`.
  */
 export class CurrenciesResource {
   constructor(private readonly http: HttpClient) {}

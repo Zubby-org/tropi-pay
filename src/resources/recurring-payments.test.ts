@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { RecurringPaymentsResource } from './recurring-payments';
-import { FacilPayError } from '../errors';
+import { TropiPayError } from '../errors';
 
 function createMockHttp() {
   return {
@@ -71,7 +71,7 @@ describe('RecurringPaymentsResource', () => {
       currentStatus: 'cancelled',
       message: 'invalid state transition',
     });
-    await expect(recurring.pause('rp_1')).rejects.toThrow(FacilPayError);
+    await expect(recurring.pause('rp_1')).rejects.toThrow(TropiPayError);
     await expect(recurring.pause('rp_1')).rejects.toThrow(
       'Cannot pause a cancelled recurring payment.',
     );

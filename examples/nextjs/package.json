@@ -1,5 +1,5 @@
 {
-  "name": "@facilpay/example-nextjs",
+  "name": "@tropipay/example-nextjs",
   "private": true,
   "scripts": {
     "predev": "npm install --prefix ../.. && npm run build --prefix ../..",
@@ -7,7 +7,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@facilpay/sdk": "file:../..",
+    "@tropipay/sdk": "file:../..",
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

@@ -1,22 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import { createServer, type Server } from 'node:http';
-import { FacilPay, FacilPayAPIError } from '../../src/index';
+import { TropiPay, TropiPayAPIError } from '../../src/index';
 
 /**
- * Integration tests against a real facilpay-api + PostgreSQL instance.
+ * Integration tests against a real tropipay-api + PostgreSQL instance.
  *
  * These tests are only executed when the integration environment is
  * available. `npm run test:integration` boots the Docker Compose stack
  * (see test/integration/docker-compose.yml), runs migrations and the
- * setup script, which exports FACILPAY_API_KEY / FACILPAY_BASE_URL.
+ * setup script, which exports TROPIPAY_API_KEY / TROPIPAY_BASE_URL.
  *
  * When those variables are absent (e.g. plain `npm test`) the suite is
  * skipped so unit runs stay hermetic.
  */
 
-const BASE_URL = process.env.FACILPAY_BASE_URL ?? 'http://localhost:4000';
-const API_KEY = process.env.FACILPAY_API_KEY;
-const WEBHOOK_SECRET = process.env.FACILPAY_WEBHOOK_SECRET;
+const BASE_URL = process.env.TROPIPAY_BASE_URL ?? 'http://localhost:4000';
+const API_KEY = process.env.TROPIPAY_API_KEY;
+const WEBHOOK_SECRET = process.env.TROPIPAY_WEBHOOK_SECRET;
 
 const describeIntegration = API_KEY ? describe : describe.skip;
 
@@ -38,7 +38,7 @@ function startReceiver(): Promise<{
       req.on('end', () => {
         const body = Buffer.concat(chunks).toString('utf8');
         const signature = String(
-          req.headers['facilpay-signature'] ?? req.headers['x-facilpay-signature'] ?? '',
+          req.headers['tropipay-signature'] ?? req.headers['x-tropipay-signature'] ?? '',
         );
         if (pending) {
           const cb = pending;
@@ -64,8 +64,8 @@ function startReceiver(): Promise<{
   });
 }
 
-describeIntegration('facilpay-api integration', () => {
-  const client = new FacilPay({ apiKey: API_KEY as string, baseUrl: BASE_URL });
+describeIntegration('tropipay-api integration', () => {
+  const client = new TropiPay({ apiKey: API_KEY as string, baseUrl: BASE_URL });
 
   it('runs the payment lifecycle: create -> retrieve -> list -> cancel', async () => {
     const created = await client.payments.create({
@@ -205,9 +205,9 @@ describeIntegration('facilpay-api integration', () => {
     const revoked = await client.apiKeys.revoke(created.id);
     expect(revoked.id).toBe(created.id);
 
-    const revokedClient = new FacilPay({ apiKey: rotated.key, baseUrl: BASE_URL });
+    const revokedClient = new TropiPay({ apiKey: rotated.key, baseUrl: BASE_URL });
     await expect(revokedClient.payments.list({ limit: 1 })).rejects.toBeInstanceOf(
-      FacilPayAPIError,
+      TropiPayAPIError,
     );
     await expect(revokedClient.payments.list({ limit: 1 })).rejects.toMatchObject({
       status: 401,

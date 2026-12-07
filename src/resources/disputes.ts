@@ -3,7 +3,7 @@ import { paginate, type PageEnvelope, type PagePromise } from '../core/paginatio
 import type { PaginationParams } from '../types';
 
 /**
- * Status of a dispute as returned by the FacilPay API.
+ * Status of a dispute as returned by the TropiPay API.
  */
 export type DisputeStatus =
   'OPENED' | 'UNDER_REVIEW' | 'EVIDENCE_REQUIRED' | 'WON' | 'LOST' | 'CLOSED';
@@ -81,12 +81,12 @@ export class DisputesResource {
    * @param paymentId - Id of the payment being disputed.
    * @param params - Reason, optional amount/currency and initial evidence.
    * @returns The newly opened dispute.
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `404` unknown payment).
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `404` unknown payment).
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
-   * const dispute = await facilpay.disputes.create('pay_123', { reason: 'fraudulent' });
+   * const dispute = await tropipay.disputes.create('pay_123', { reason: 'fraudulent' });
    * ```
    */
   create(paymentId: string, params: CreateDisputeDto): Promise<Dispute> {
@@ -106,12 +106,12 @@ export class DisputesResource {
    *
    * @param params - Optional pagination and `paymentId`/`status` filters.
    * @returns A page of disputes that can be iterated across all pages.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
-   * for await (const dispute of facilpay.disputes.list({ status: 'EVIDENCE_REQUIRED' })) {
+   * for await (const dispute of tropipay.disputes.list({ status: 'EVIDENCE_REQUIRED' })) {
    *   console.log(dispute.id);
    * }
    * ```
@@ -132,12 +132,12 @@ export class DisputesResource {
    *
    * @param id - Dispute id.
    * @returns The dispute.
-   * @throws {FacilPayAPIError} When the dispute does not exist (`404`) or the request fails.
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayAPIError} When the dispute does not exist (`404`) or the request fails.
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
-   * const dispute = await facilpay.disputes.retrieve('dsp_123');
+   * const dispute = await tropipay.disputes.retrieve('dsp_123');
    * ```
    */
   retrieve(id: string): Promise<Dispute> {
@@ -152,12 +152,12 @@ export class DisputesResource {
    * @param id - Dispute id.
    * @param params - New status, evidence and/or metadata.
    * @returns The updated dispute.
-   * @throws {FacilPayAPIError} When the API rejects the update.
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayAPIError} When the API rejects the update.
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
-   * await facilpay.disputes.update('dsp_123', { evidence: { trackingNumber: '1Z999' } });
+   * await tropipay.disputes.update('dsp_123', { evidence: { trackingNumber: '1Z999' } });
    * ```
    */
   update(id: string, params: UpdateDisputeDto): Promise<Dispute> {
@@ -177,13 +177,13 @@ export class DisputesResource {
    * @param file - The evidence file, or a `FormData` body to send as-is.
    * @param options - File name, field name and extra form fields.
    * @returns The updated dispute.
-   * @throws {FacilPayAPIError} When the API rejects the upload (e.g. file too large).
-   * @throws {FacilPayConnectionError} When the API cannot be reached.
+   * @throws {TropiPayAPIError} When the API rejects the upload (e.g. file too large).
+   * @throws {TropiPayConnectionError} When the API cannot be reached.
    *
    * @example
    * ```ts
    * const file = new Blob([await readFile('receipt.pdf')], { type: 'application/pdf' });
-   * await facilpay.disputes.uploadEvidence('dsp_123', file, { filename: 'receipt.pdf' });
+   * await tropipay.disputes.uploadEvidence('dsp_123', file, { filename: 'receipt.pdf' });
    * ```
    */
   uploadEvidence(

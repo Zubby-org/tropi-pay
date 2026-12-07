@@ -1,4 +1,4 @@
-import { FacilPaySignatureVerificationError } from '../errors';
+import { TropiPaySignatureVerificationError } from '../errors';
 
 export type WebhookPayload = string | Uint8Array | Buffer;
 
@@ -29,7 +29,7 @@ function toBytes(payload: WebhookPayload): Uint8Array {
   if (isBytes(payload)) {
     return payload;
   }
-  throw new FacilPaySignatureVerificationError(
+  throw new TropiPaySignatureVerificationError(
     'Webhook payload must be the raw request body as a string, Uint8Array, or Buffer. ' +
       'Do not pass a parsed object: verify the signature against the raw body before parsing JSON.',
   );
@@ -38,7 +38,7 @@ function toBytes(payload: WebhookPayload): Uint8Array {
 function normalizeSecrets(secret: string | string[]): string[] {
   const secrets = Array.isArray(secret) ? secret : [secret];
   if (secrets.length === 0 || secrets.some((s) => typeof s !== 'string' || s.length === 0)) {
-    throw new FacilPaySignatureVerificationError(
+    throw new TropiPaySignatureVerificationError(
       'A webhook signing secret (or non-empty array of secrets) is required.',
     );
   }
@@ -52,7 +52,7 @@ interface ParsedSignature {
 
 function parseSignatureHeader(signature: string): ParsedSignature {
   if (typeof signature !== 'string' || signature.length === 0) {
-    throw new FacilPaySignatureVerificationError('Missing X-FacilPay-Signature header.');
+    throw new TropiPaySignatureVerificationError('Missing X-TropiPay-Signature header.');
   }
 
   // Support both the plain hex digest and a `t=<ts>,v1=<hex>` scheme so the
@@ -66,8 +66,8 @@ function parseSignatureHeader(signature: string): ParsedSignature {
       if (key === 't') {
         const parsed = Number(value);
         if (!Number.isFinite(parsed)) {
-          throw new FacilPaySignatureVerificationError(
-            'Malformed timestamp in X-FacilPay-Signature header.',
+          throw new TropiPaySignatureVerificationError(
+            'Malformed timestamp in X-TropiPay-Signature header.',
           );
         }
         timestamp = parsed;
@@ -76,8 +76,8 @@ function parseSignatureHeader(signature: string): ParsedSignature {
       }
     }
     if (signatures.length === 0) {
-      throw new FacilPaySignatureVerificationError(
-        'Malformed X-FacilPay-Signature header: no signature value found.',
+      throw new TropiPaySignatureVerificationError(
+        'Malformed X-TropiPay-Signature header: no signature value found.',
       );
     }
     return { signatures, timestamp };
@@ -88,8 +88,8 @@ function parseSignatureHeader(signature: string): ParsedSignature {
 
 function assertHex(value: string): void {
   if (value.length === 0 || value.length % 2 !== 0 || !HEX_RE.test(value)) {
-    throw new FacilPaySignatureVerificationError(
-      'Malformed X-FacilPay-Signature header: expected a hex-encoded HMAC-SHA256 digest.',
+    throw new TropiPaySignatureVerificationError(
+      'Malformed X-TropiPay-Signature header: expected a hex-encoded HMAC-SHA256 digest.',
     );
   }
 }
@@ -144,7 +144,7 @@ function computeNodeHmac(
 async function computeWebHmac(payload: Uint8Array, secret: string): Promise<Uint8Array> {
   const subtle = globalThis.crypto?.subtle;
   if (!subtle) {
-    throw new FacilPaySignatureVerificationError(
+    throw new TropiPaySignatureVerificationError(
       'No crypto implementation available: expected node:crypto or Web Crypto (crypto.subtle).',
     );
   }
@@ -168,7 +168,7 @@ function checkTolerance(
   }
   const now = options.now ?? Math.floor(Date.now() / 1000);
   if (Math.abs(now - timestamp) > options.tolerance) {
-    throw new FacilPaySignatureVerificationError(
+    throw new TropiPaySignatureVerificationError(
       'Webhook timestamp is outside the allowed tolerance.',
     );
   }
@@ -191,10 +191,10 @@ function matchesAny(expected: Uint8Array, candidates: string[]): boolean {
  * Verify a webhook signature against one or more endpoint secrets.
  *
  * Accepts the raw request body (string, Uint8Array, or Buffer) and the value of
- * the `X-FacilPay-Signature` header. Uses `node:crypto` synchronously when
+ * the `X-TropiPay-Signature` header. Uses `node:crypto` synchronously when
  * available and falls back to Web Crypto (`crypto.subtle`) on edge runtimes.
  *
- * @throws {FacilPaySignatureVerificationError} on missing header, malformed
+ * @throws {TropiPaySignatureVerificationError} on missing header, malformed
  * hex, or signature mismatch.
  */
 export function verifySignature(
@@ -218,13 +218,13 @@ export function verifySignature(
       }
     }
     if (!matched) {
-      throw new FacilPaySignatureVerificationError('Webhook signature verification failed.');
+      throw new TropiPaySignatureVerificationError('Webhook signature verification failed.');
     }
     return true;
   }
 
   // Web Crypto path is async; surface a clear error for the sync entrypoint.
-  throw new FacilPaySignatureVerificationError(
+  throw new TropiPaySignatureVerificationError(
     'Synchronous verification requires node:crypto. Use Webhooks.constructEvent() on edge runtimes.',
   );
 }
@@ -235,7 +235,7 @@ export function verifySignature(
  * The raw body is verified before JSON parsing so tampered payloads never reach
  * application code. Works on Node and edge runtimes via Web Crypto.
  *
- * @throws {FacilPaySignatureVerificationError} on missing header, malformed
+ * @throws {TropiPaySignatureVerificationError} on missing header, malformed
  * hex, or signature mismatch.
  */
 export async function constructEvent<T = unknown>(
@@ -257,7 +257,7 @@ export async function constructEvent<T = unknown>(
     }
   }
   if (!matched) {
-    throw new FacilPaySignatureVerificationError('Webhook signature verification failed.');
+    throw new TropiPaySignatureVerificationError('Webhook signature verification failed.');
   }
 
   const text = typeof payload === 'string' ? payload : new TextDecoder().decode(body);
@@ -265,7 +265,7 @@ export async function constructEvent<T = unknown>(
 }
 
 /**
- * Generate a valid `X-FacilPay-Signature` header value for a payload and secret.
+ * Generate a valid `X-TropiPay-Signature` header value for a payload and secret.
  * Intended for users' own tests.
  */
 export function generateTestHeader(payload: WebhookPayload, secret: string): string {
@@ -274,7 +274,7 @@ export function generateTestHeader(payload: WebhookPayload, secret: string): str
   if (nodeCrypto) {
     return bytesToHex(computeNodeHmac(body, secret, nodeCrypto));
   }
-  throw new FacilPaySignatureVerificationError('generateTestHeader requires node:crypto.');
+  throw new TropiPaySignatureVerificationError('generateTestHeader requires node:crypto.');
 }
 
 export const Webhooks = {

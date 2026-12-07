@@ -34,7 +34,7 @@ export interface FeeCalculation {
 /**
  * Read the authenticated merchant's fee configuration and preview fees.
  *
- * Exposed as `facilpay.fees`.
+ * Exposed as `tropipay.fees`.
  */
 export class FeesResource {
   constructor(private readonly http: HttpClient) {}

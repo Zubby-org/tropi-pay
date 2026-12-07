@@ -1,15 +1,15 @@
 # Configuration reference
 
-Every option accepted by the `FacilPay` constructor (`FacilPayOptions`). All
+Every option accepted by the `TropiPay` constructor (`TropiPayOptions`). All
 options are optional; the only thing the SDK needs is an API key, which can come
-from `apiKey` or the `FACILPAY_API_KEY` environment variable.
+from `apiKey` or the `TROPIPAY_API_KEY` environment variable.
 
 ```ts
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 
-const facilpay = new FacilPay({
+const tropipay = new TropiPay({
   apiKey: 'fp_test_...',
-  baseUrl: 'https://api.facilpay.io',
+  baseUrl: 'https://api.tropipay.io',
   timeout: 30_000,
   maxRetries: 2,
   headers: { 'X-Correlation-Id': 'checkout-service' },
@@ -21,43 +21,43 @@ const facilpay = new FacilPay({
 
 | Option            | Type                     | Default                                  | Example                                     |
 | ----------------- | ------------------------ | ---------------------------------------- | ------------------------------------------- |
-| `apiKey`          | `string`                 | `process.env.FACILPAY_API_KEY`           | `'fp_test_abc123'`                          |
-| `baseUrl`         | `string`                 | `'https://api.facilpay.io'`              | `'http://localhost:3000'`                   |
+| `apiKey`          | `string`                 | `process.env.TROPIPAY_API_KEY`           | `'fp_test_abc123'`                          |
+| `baseUrl`         | `string`                 | `'https://api.tropipay.io'`              | `'http://localhost:3000'`                   |
 | `version`         | `string`                 | SDK version (e.g. `'0.1.0'`)             | `'0.1.0'`                                   |
 | `timeout`         | `number` (ms)            | `30000`                                  | `10_000`                                    |
 | `maxRetries`      | `number`                 | `2`                                      | `0` (disable retries)                       |
 | `fetch`           | `typeof fetch`           | `globalThis.fetch`                       | `proxyFetch`                                |
 | `headers`         | `Record<string, string>` | `{}`                                     | `{ 'X-Correlation-Id': 'checkout' }`        |
-| `logger`          | `Logger`                 | `console` when `FACILPAY_LOG=debug`, else none | `console`                             |
-| `checkoutBaseUrl` | `string`                 | `''` (relative links)                    | `'https://pay.facilpay.io'`                 |
+| `logger`          | `Logger`                 | `console` when `TROPIPAY_LOG=debug`, else none | `console`                             |
+| `checkoutBaseUrl` | `string`                 | `''` (relative links)                    | `'https://pay.tropipay.io'`                 |
 
 ### `apiKey`
 
 Your secret key. It must start with `fp_test_` (testnet) or `fp_live_`
-(mainnet); the prefix sets `facilpay.environment` and `facilpay.isTestMode`.
+(mainnet); the prefix sets `tropipay.environment` and `tropipay.isTestMode`.
 The key is sent as `Authorization: ApiKey <key>` and is never exposed through
 `toString()`, `toJSON()` or `util.inspect`.
 
 If `apiKey` is omitted or an empty string, the SDK reads
-`process.env.FACILPAY_API_KEY`. If neither is set, the constructor throws a
-`FacilPayError`.
+`process.env.TROPIPAY_API_KEY`. If neither is set, the constructor throws a
+`TropiPayError`.
 
 ### `baseUrl`
 
 The API origin. `/v1` is added to request paths automatically and trailing
 slashes are stripped. It must be an absolute `http://` or `https://` URL; a
-value such as `api.facilpay.io` or `localhost:3000` throws a `FacilPayError`.
+value such as `api.tropipay.io` or `localhost:3000` throws a `TropiPayError`.
 
 ### `version`
 
-The SDK version reported in the `User-Agent` and `X-FacilPay-Client` headers
-(`facilpay-sdk-js/<version> (<runtime>)`). You rarely need to change it.
+The SDK version reported in the `User-Agent` and `X-TropiPay-Client` headers
+(`tropipay-sdk-js/<version> (<runtime>)`). You rarely need to change it.
 
 ### `timeout`
 
 Per-request timeout in milliseconds. It can be overridden for a single call
 with the `timeout` request option. It must be a positive, finite number;
-`0`, negative values and `NaN` throw a `FacilPayError`.
+`0`, negative values and `NaN` throw a `TropiPayError`.
 
 ### `maxRetries`
 
@@ -74,7 +74,7 @@ non-negative integer.
 The `fetch` implementation used for every request. Defaults to the runtime's
 global `fetch` (Node.js 18+, Bun, Deno, edge runtimes and browsers). If the
 runtime has no global `fetch` and none is passed, the constructor throws a
-`FacilPayError` explaining how to provide one.
+`TropiPayError` explaining how to provide one.
 
 ### `headers`
 
@@ -91,23 +91,23 @@ before they reach the logger.
 ### `checkoutBaseUrl`
 
 The base URL for hosted payment-link checkout pages, used by
-`facilpay.paymentLinks.checkoutUrl()`. Defaults to `''`, which produces
+`tropipay.paymentLinks.checkoutUrl()`. Defaults to `''`, which produces
 relative links.
 
 ## Environment variables
 
 | Variable           | Effect                                                                                       |
 | ------------------ | -------------------------------------------------------------------------------------------- |
-| `FACILPAY_API_KEY` | Used as the API key when `apiKey` is not passed. Read from `process.env`.                    |
-| `FACILPAY_LOG`     | Set to `debug` to log requests and responses to `console` in Node.js when no `logger` is set. |
+| `TROPIPAY_API_KEY` | Used as the API key when `apiKey` is not passed. Read from `process.env`.                    |
+| `TROPIPAY_LOG`     | Set to `debug` to log requests and responses to `console` in Node.js when no `logger` is set. |
 
 ```bash
-FACILPAY_API_KEY=fp_test_abc123 FACILPAY_LOG=debug node server.js
+TROPIPAY_API_KEY=fp_test_abc123 TROPIPAY_LOG=debug node server.js
 ```
 
 ```ts
-// Picks up FACILPAY_API_KEY from the environment
-const facilpay = new FacilPay();
+// Picks up TROPIPAY_API_KEY from the environment
+const tropipay = new TropiPay();
 ```
 
 Both variables are only read where `process.env` exists. In edge runtimes and
@@ -120,13 +120,13 @@ instrumentation, or use a polyfill. For example, with
 [`undici`](https://github.com/nodejs/undici)'s `ProxyAgent` in Node.js:
 
 ```ts
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 import { fetch as undiciFetch, ProxyAgent } from 'undici';
 
 const dispatcher = new ProxyAgent(process.env.HTTPS_PROXY!);
 
-const facilpay = new FacilPay({
-  apiKey: process.env.FACILPAY_API_KEY,
+const tropipay = new TropiPay({
+  apiKey: process.env.TROPIPAY_API_KEY,
   fetch: ((input, init) => undiciFetch(input, { ...init, dispatcher })) as typeof fetch,
 });
 ```
@@ -134,7 +134,7 @@ const facilpay = new FacilPay({
 Wrapping the global `fetch` works the same way:
 
 ```ts
-const facilpay = new FacilPay({
+const tropipay = new TropiPay({
   fetch: async (input, init) => {
     const started = Date.now();
     const response = await fetch(input, init);
@@ -153,12 +153,12 @@ not expose `process.env`, so pass the key explicitly.
 Cloudflare Workers:
 
 ```ts
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 
 export default {
-  async fetch(request: Request, env: { FACILPAY_API_KEY: string }): Promise<Response> {
-    const facilpay = new FacilPay({ apiKey: env.FACILPAY_API_KEY });
-    const payment = await facilpay.payments.create({ amount: 10, currency: 'USD' });
+  async fetch(request: Request, env: { TROPIPAY_API_KEY: string }): Promise<Response> {
+    const tropipay = new TropiPay({ apiKey: env.TROPIPAY_API_KEY });
+    const payment = await tropipay.payments.create({ amount: 10, currency: 'USD' });
     return Response.json({ id: payment.id });
   },
 };
@@ -167,14 +167,14 @@ export default {
 Next.js route handler on the Edge runtime:
 
 ```ts
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 
 export const runtime = 'edge';
 
-const facilpay = new FacilPay({ apiKey: process.env.FACILPAY_API_KEY });
+const tropipay = new TropiPay({ apiKey: process.env.TROPIPAY_API_KEY });
 
 export async function POST(): Promise<Response> {
-  const payment = await facilpay.payments.create({ amount: 10, currency: 'USD' });
+  const payment = await tropipay.payments.create({ amount: 10, currency: 'USD' });
   return Response.json({ id: payment.id });
 }
 ```
@@ -184,12 +184,12 @@ is used in a browser.
 
 ## Validation errors
 
-The constructor checks its options and throws a `FacilPayError` straight away
+The constructor checks its options and throws a `TropiPayError` straight away
 instead of failing on the first request:
 
 | Problem                                              | Message starts with                    |
 | ---------------------------------------------------- | -------------------------------------- |
-| No `apiKey` and no `FACILPAY_API_KEY`                | `Missing API key.`                     |
+| No `apiKey` and no `TROPIPAY_API_KEY`                | `Missing API key.`                     |
 | Key without an `fp_test_` / `fp_live_` prefix        | `Invalid API key.`                     |
 | `timeout` not a positive finite number               | ``Invalid `timeout` option``           |
 | `maxRetries` not a non-negative integer              | ``Invalid `maxRetries` option``        |

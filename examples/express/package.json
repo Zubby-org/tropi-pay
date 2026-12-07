@@ -1,5 +1,5 @@
 {
-  "name": "@facilpay/example-express",
+  "name": "@tropipay/example-express",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@facilpay/sdk": "file:../..",
+    "@tropipay/sdk": "file:../..",
     "dotenv": "^16.4.7",
     "express": "^5.1.0"
   },

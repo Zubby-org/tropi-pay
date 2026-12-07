@@ -1,8 +1,8 @@
-import { FacilPaySignatureVerificationError } from '../errors';
+import { TropiPaySignatureVerificationError } from '../errors';
 import { constructEvent, type ConstructEventOptions, type WebhookPayload } from './verify';
 import type {
   DisputeOpenedEvent,
-  FacilPayEvent,
+  TropiPayEvent,
   PaymentCompletedEvent,
   PaymentCreatedEvent,
   PaymentExpiredEvent,
@@ -92,14 +92,14 @@ async function verifyAndDispatch(
     return 'bad_signature';
   }
 
-  let event: FacilPayEvent;
+  let event: TropiPayEvent;
   try {
-    event = await constructEvent<FacilPayEvent>(rawBody, signature, options.secret, {
+    event = await constructEvent<TropiPayEvent>(rawBody, signature, options.secret, {
       tolerance: options.tolerance,
       now: options.now,
     });
   } catch (err) {
-    if (err instanceof FacilPaySignatureVerificationError) {
+    if (err instanceof TropiPaySignatureVerificationError) {
       return 'bad_signature';
     }
     throw err;
@@ -133,19 +133,19 @@ export type FetchWebhookHandler = (request: Request) => Promise<Response>;
  *
  * The handler:
  * - Reads the raw body from the `Request` before any JSON parsing.
- * - Returns `400` when the `X-FacilPay-Signature` header is missing.
+ * - Returns `400` when the `X-TropiPay-Signature` header is missing.
  * - Returns `400` when the signature is wrong or the payload was tampered with.
  * - Returns `500` when your handler throws.
  * - Returns `200 { received: true }` on success.
  *
- * @example Next.js App Router (`app/api/webhooks/facilpay/route.ts`):
+ * @example Next.js App Router (`app/api/webhooks/tropipay/route.ts`):
  * ```ts
- * import { createWebhookHandler } from '@facilpay/sdk';
+ * import { createWebhookHandler } from '@tropipay/sdk';
  *
  * export const runtime = 'nodejs';
  *
  * const handler = createWebhookHandler({
- *   secret: process.env.FACILPAY_WEBHOOK_SECRET!,
+ *   secret: process.env.TROPIPAY_WEBHOOK_SECRET!,
  *   on: {
  *     'payment.completed': async (event) => {
  *       await db.markPaid(event.data.id);
@@ -195,11 +195,11 @@ export type ExpressWebhookHandler = (
  *
  * @example
  * ```ts
- * import { createWebhookHandler } from '@facilpay/sdk';
+ * import { createWebhookHandler } from '@tropipay/sdk';
  * import express from 'express';
  *
  * const webhookHandler = createWebhookHandler.express({
- *   secret: process.env.FACILPAY_WEBHOOK_SECRET!,
+ *   secret: process.env.TROPIPAY_WEBHOOK_SECRET!,
  *   on: {
  *     'payment.completed': async (event) => {
  *       console.log('paid', event.data.id);
@@ -208,7 +208,7 @@ export type ExpressWebhookHandler = (
  * });
  *
  * app.post(
- *   '/webhooks/facilpay',
+ *   '/webhooks/tropipay',
  *   express.raw({ type: 'application/json' }),
  *   webhookHandler,
  * );
@@ -224,7 +224,7 @@ export function createWebhookHandler(options: WebhookHandlerOptions): FetchWebho
   // Fetch (default) handler
   const fetchHandler: FetchWebhookHandler = async (request: Request): Promise<Response> => {
     const rawBody = await request.text();
-    const signature = request.headers.get('x-facilpay-signature');
+    const signature = request.headers.get('x-tropipay-signature');
 
     const outcome = await verifyAndDispatch(rawBody, signature, options);
 
@@ -262,7 +262,7 @@ createWebhookHandler.express = function expressAdapter(
       return;
     }
 
-    const signature = req.get('x-facilpay-signature') ?? req.get('X-FacilPay-Signature');
+    const signature = req.get('x-tropipay-signature') ?? req.get('X-TropiPay-Signature');
 
     const outcome = await verifyAndDispatch(rawBody, signature, options);
 

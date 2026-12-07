@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { DisputesResource } from './disputes';
-import { FacilPayAPIError } from '../core/errors';
+import { TropiPayAPIError } from '../core/errors';
 
 type MockClient = {
   request: ReturnType<typeof vi.fn>;
@@ -85,7 +85,7 @@ describe('DisputesResource', () => {
   });
 
   it('propagates API errors (404)', async () => {
-    const apiError = new FacilPayAPIError('Dispute not found', { status: 404 });
+    const apiError = new TropiPayAPIError('Dispute not found', { status: 404 });
     client.request.mockRejectedValue(apiError);
 
     await expect(disputes.retrieve('dsp_missing')).rejects.toBe(apiError);

@@ -11,15 +11,15 @@ import {
   xdr,
 } from '@stellar/stellar-sdk';
 
-import { FacilPayContractError, type FacilPayNetwork, type SubmitResult } from './payment';
+import { TropiPayContractError, type TropiPayNetwork, type SubmitResult } from './payment';
 
 /**
- * FacilPay refund contract bindings.
+ * TropiPay refund contract bindings.
  *
- * This module lives behind the `@facilpay/sdk/contracts` entry point so that
- * REST-only consumers of `@facilpay/sdk` never pull in `@stellar/stellar-sdk`.
+ * This module lives behind the `@tropipay/sdk/contracts` entry point so that
+ * REST-only consumers of `@tropipay/sdk` never pull in `@stellar/stellar-sdk`.
  *
- * Amounts are represented as `bigint` (Soroban `i128`). FacilPay tokens use
+ * Amounts are represented as `bigint` (Soroban `i128`). TropiPay tokens use
  * 7 decimals of precision, so `1_0000000n` equals `1.0` token.
  */
 
@@ -36,7 +36,7 @@ export interface RefundContractOptions {
   /** Deployed refund contract id (C...). */
   contractId: string;
   /** Target network. */
-  network: FacilPayNetwork;
+  network: TropiPayNetwork;
   /** Soroban RPC endpoint. */
   rpcUrl: string;
   /** Optional network passphrase override (defaults derived from `network`). */
@@ -72,7 +72,7 @@ export interface RejectRefundParams {
   merchant: string;
 }
 
-const NETWORK_PASSPHRASES: Record<FacilPayNetwork, string> = {
+const NETWORK_PASSPHRASES: Record<TropiPayNetwork, string> = {
   mainnet: Networks.PUBLIC,
   testnet: Networks.TESTNET,
   futurenet: Networks.FUTURENET,
@@ -99,7 +99,7 @@ function decodeRefund(raw: unknown): Refund {
 }
 
 /**
- * Ergonomic wrapper around the FacilPay refund contract.
+ * Ergonomic wrapper around the TropiPay refund contract.
  *
  * Customer/merchant-facing methods return an unsigned, assembled transaction
  * for the user's wallet to sign; read-only methods simulate and return decoded
@@ -107,7 +107,7 @@ function decodeRefund(raw: unknown): Refund {
  */
 export class RefundContract {
   readonly contractId: string;
-  readonly network: FacilPayNetwork;
+  readonly network: TropiPayNetwork;
   readonly rpcUrl: string;
   readonly networkPassphrase: string;
 
@@ -158,10 +158,10 @@ export class RefundContract {
     return (retval ? scValToNative(retval) : undefined) as T;
   }
 
-  private toError(raw: string): FacilPayContractError {
+  private toError(raw: string): TropiPayContractError {
     const match = /Error\((?:Contract, )?(\d+)\)/.exec(raw);
     const code = match ? Number(match[1]) : undefined;
-    return new FacilPayContractError(raw, code);
+    return new TropiPayContractError(raw, code);
   }
 
   // --- Customer/merchant-facing (unsigned) methods ---

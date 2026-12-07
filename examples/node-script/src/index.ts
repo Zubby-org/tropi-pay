@@ -1,16 +1,16 @@
 import 'dotenv/config';
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 
-const apiKey = process.env.FACILPAY_API_KEY;
+const apiKey = process.env.TROPIPAY_API_KEY;
 if (!apiKey?.startsWith('fp_test_')) {
-  throw new Error('Set FACILPAY_API_KEY to an fp_test_ key in examples/node-script/.env.');
+  throw new Error('Set TROPIPAY_API_KEY to an fp_test_ key in examples/node-script/.env.');
 }
 
-const facilpay = new FacilPay({
+const tropipay = new TropiPay({
   apiKey,
-  baseUrl: process.env.FACILPAY_BASE_URL ?? 'http://localhost:4000',
+  baseUrl: process.env.TROPIPAY_BASE_URL ?? 'http://localhost:4000',
 });
 
-for await (const payment of facilpay.payments.list({ limit: 25 })) {
+for await (const payment of tropipay.payments.list({ limit: 25 })) {
   console.log(`${payment.id}\t${payment.status}\t${payment.amount} ${payment.currency}`);
 }

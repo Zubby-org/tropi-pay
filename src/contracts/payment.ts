@@ -12,22 +12,22 @@ import {
 } from '@stellar/stellar-sdk';
 
 /**
- * FacilPay payment contract bindings.
+ * TropiPay payment contract bindings.
  *
- * This module lives behind the `@facilpay/sdk/contracts` entry point so that
- * REST-only consumers of `@facilpay/sdk` never pull in `@stellar/stellar-sdk`.
+ * This module lives behind the `@tropipay/sdk/contracts` entry point so that
+ * REST-only consumers of `@tropipay/sdk` never pull in `@stellar/stellar-sdk`.
  *
- * Amounts are represented as `bigint` (Soroban `i128`). FacilPay tokens use
+ * Amounts are represented as `bigint` (Soroban `i128`). TropiPay tokens use
  * 7 decimals of precision, so `1_0000000n` equals `1.0` token.
  */
 
-export type FacilPayNetwork = 'mainnet' | 'testnet' | 'futurenet' | 'local';
+export type TropiPayNetwork = 'mainnet' | 'testnet' | 'futurenet' | 'local';
 
 export interface PaymentContractOptions {
   /** Deployed payment contract id (C...). */
   contractId: string;
   /** Target network. */
-  network: FacilPayNetwork;
+  network: TropiPayNetwork;
   /** Soroban RPC endpoint. */
   rpcUrl: string;
   /** Optional network passphrase override (defaults derived from `network`). */
@@ -101,7 +101,7 @@ export interface ContractEvent<T = unknown> {
 }
 
 /** Contract error codes mapped to readable names. */
-export const FACILPAY_CONTRACT_ERRORS: Record<number, string> = {
+export const TROPIPAY_CONTRACT_ERRORS: Record<number, string> = {
   1: 'Unauthorized',
   2: 'PaymentNotFound',
   3: 'PaymentAlreadyCompleted',
@@ -115,7 +115,7 @@ export const FACILPAY_CONTRACT_ERRORS: Record<number, string> = {
 };
 
 /** Error thrown for contract failures, with a readable name. */
-export class FacilPayContractError extends Error {
+export class TropiPayContractError extends Error {
   readonly code?: number;
   override readonly name: string;
 
@@ -124,12 +124,12 @@ export class FacilPayContractError extends Error {
     this.code = code;
     this.name =
       code !== undefined
-        ? (FACILPAY_CONTRACT_ERRORS[code] ?? 'FacilPayContractError')
-        : 'FacilPayContractError';
+        ? (TROPIPAY_CONTRACT_ERRORS[code] ?? 'TropiPayContractError')
+        : 'TropiPayContractError';
   }
 }
 
-const NETWORK_PASSPHRASES: Record<FacilPayNetwork, string> = {
+const NETWORK_PASSPHRASES: Record<TropiPayNetwork, string> = {
   mainnet: Networks.PUBLIC,
   testnet: Networks.TESTNET,
   futurenet: Networks.FUTURENET,
@@ -241,14 +241,14 @@ export async function* streamContractEvents(
 }
 
 /**
- * Ergonomic wrapper around the FacilPay payment contract.
+ * Ergonomic wrapper around the TropiPay payment contract.
  *
  * Customer-facing methods return an unsigned, assembled transaction for the
  * user's wallet to sign; read-only methods simulate and return decoded values.
  */
 export class PaymentContract {
   readonly contractId: string;
-  readonly network: FacilPayNetwork;
+  readonly network: TropiPayNetwork;
   readonly rpcUrl: string;
   readonly networkPassphrase: string;
 
@@ -299,10 +299,10 @@ export class PaymentContract {
     return (retval ? scValToNative(retval) : undefined) as T;
   }
 
-  private toError(raw: string): FacilPayContractError {
+  private toError(raw: string): TropiPayContractError {
     const match = /Error\((?:Contract, )?(\d+)\)/.exec(raw);
     const code = match ? Number(match[1]) : undefined;
-    return new FacilPayContractError(raw, code);
+    return new TropiPayContractError(raw, code);
   }
 
   // --- Customer-facing (unsigned) methods ---

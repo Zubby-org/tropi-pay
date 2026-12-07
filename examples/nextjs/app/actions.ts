@@ -1,12 +1,12 @@
 'use server';
 
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 import { redirect } from 'next/navigation';
 
 export async function createPayment(formData: FormData): Promise<void> {
-  const apiKey = process.env.FACILPAY_API_KEY;
+  const apiKey = process.env.TROPIPAY_API_KEY;
   if (!apiKey?.startsWith('fp_test_')) {
-    throw new Error('Configure FACILPAY_API_KEY with an fp_test_ key.');
+    throw new Error('Configure TROPIPAY_API_KEY with an fp_test_ key.');
   }
 
   const rawAmount = Number(formData.get('amount'));
@@ -14,11 +14,11 @@ export async function createPayment(formData: FormData): Promise<void> {
     throw new Error('Enter an amount of at least 0.01.');
   }
 
-  const facilpay = new FacilPay({
+  const tropipay = new TropiPay({
     apiKey,
-    baseUrl: process.env.FACILPAY_BASE_URL ?? 'http://localhost:4000',
+    baseUrl: process.env.TROPIPAY_BASE_URL ?? 'http://localhost:4000',
   });
-  const payment = await facilpay.payments.create({
+  const payment = await tropipay.payments.create({
     amount: rawAmount,
     currency: 'USD',
     description: 'Next.js App Router example',

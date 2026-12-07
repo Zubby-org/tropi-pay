@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { HttpClient } from '../core/http';
-import { FacilPayConnectionError } from '../core/errors';
+import { TropiPayConnectionError } from '../core/errors';
 import { DisputesResource } from './disputes';
 import { RecurringPaymentsResource } from './recurring-payments';
 import { PaymentLinksResource } from './payment-links';
@@ -58,7 +58,7 @@ describe('resource request options (signal / timeout)', () => {
 
   it('payment-links.retrieve forwards signal and timeout', async () => {
     const http = createMockHttp();
-    const links = new PaymentLinksResource(http, 'https://pay.facilpay.io');
+    const links = new PaymentLinksResource(http, 'https://pay.tropipay.io');
     const signal = abortedSignal();
 
     await links.retrieve('tok_123', { signal, timeout: 500 });
@@ -103,7 +103,7 @@ describe('resource request options (signal / timeout)', () => {
 
     await expect(
       http.request({ path: '/disputes', signal: abortedSignal(), timeout: 5000 }),
-    ).rejects.toThrow(FacilPayConnectionError);
+    ).rejects.toThrow(TropiPayConnectionError);
   });
 
   it('times out a hanging request after the per-request timeout', async () => {

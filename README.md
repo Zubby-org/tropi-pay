@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Facil-Pay/facilpay-frontend/main/app/branding/logo/horizontal/facilpay-horizontal-logo.png" alt="FacilPay" width="320" />
+  <img src="https://raw.githubusercontent.com/Tropi-Pay/tropipay-frontend/main/app/branding/logo/horizontal/tropipay-horizontal-logo.png" alt="TropiPay" width="320" />
 </p>
 
-<h1 align="center">FacilPay SDK</h1>
+<h1 align="center">TropiPay SDK</h1>
 
 <p align="center">
   Easily integrate crypto payments into your app.<br/>
-  The official TypeScript/JavaScript SDK for the <a href="https://github.com/Facil-Pay/facilpay-api">FacilPay API</a> and the FacilPay <a href="https://github.com/Facil-Pay/facilpay-contracts">Soroban smart contracts</a> on Stellar.
+  The official TypeScript/JavaScript SDK for the <a href="https://github.com/devzubby/tropipay-api">TropiPay API</a> and the TropiPay <a href="https://github.com/devzubby/tropipay-contracts">Soroban smart contracts</a> on Stellar.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 </p>
 
 > [!WARNING]
-> The SDK is under active development and has not been published to npm yet. The API shown below is the target design and may change before `1.0.0`. See the [open issues](https://github.com/Facil-Pay/facilpay-sdk/issues) for the roadmap and to pick something to work on.
+> The SDK is under active development and has not been published to npm yet. The API shown below is the target design and may change before `1.0.0`. See the [open issues](https://github.com/devzubby/tropi-pay/issues) for the roadmap and to pick something to work on.
 
 > [!NOTE]
 > This README is kept in sync with the code in `src/`. Features that are documented but not yet implemented are explicitly marked **planned** and link to their tracking issue. If a sample below is not marked *planned*, it reflects the current exported surface.
@@ -58,24 +58,24 @@
 
 ## Overview
 
-FacilPay is a Stellar-based payment gateway that lets merchants accept crypto payments and settle in stablecoins (USDC). The platform has three parts:
+TropiPay is a Stellar-based payment gateway that lets merchants accept crypto payments and settle in stablecoins (USDC). The platform has three parts:
 
 | Layer       | Repository                                                            | Stack                      |
 | ----------- | --------------------------------------------------------------------- | -------------------------- |
-| Contracts   | [facilpay-contracts](https://github.com/Facil-Pay/facilpay-contracts) | Rust, Soroban (Stellar)    |
-| Backend API | [facilpay-api](https://github.com/Facil-Pay/facilpay-api)             | NestJS, PostgreSQL, BullMQ |
-| Dashboard   | [facilpay-frontend](https://github.com/Facil-Pay/facilpay-frontend)   | Next.js, React, Tailwind   |
-| **SDK**     | **facilpay-sdk** (this repo)                                          | **TypeScript**             |
+| Contracts   | [tropipay-contracts](https://github.com/devzubby/tropipay-contracts) | Rust, Soroban (Stellar)    |
+| Backend API | [tropipay-api](https://github.com/devzubby/tropipay-api)             | NestJS, PostgreSQL, BullMQ |
+| Dashboard   | [tropipay-frontend](https://github.com/devzubby/tropipay-frontend)   | Next.js, React, Tailwind   |
+| **SDK**     | **tropipay-sdk** (this repo)                                          | **TypeScript**             |
 
 The SDK wraps all of this in one typed client, so you don't have to write HTTP calls, sign webhooks or build Soroban transactions yourself.
 
 ```text
 ┌──────────────────┐        HTTPS (/v1)         ┌──────────────────┐     Soroban RPC     ┌──────────────────────┐
-│   Your app       │ ─────────────────────────▶ │  facilpay-api    │ ──────────────────▶ │  payment / escrow /  │
-│  + facilpay-sdk  │ ◀───── signed webhooks ─── │  (NestJS)        │                     │  refund / admin      │
+│   Your app       │ ─────────────────────────▶ │  tropipay-api    │ ──────────────────▶ │  payment / escrow /  │
+│  + tropipay-sdk  │ ◀───── signed webhooks ─── │  (NestJS)        │                     │  refund / admin      │
 └──────────────────┘                            └──────────────────┘                     └──────────────────────┘
          │                                                                                          ▲
-         └────────────────────────── optional direct contract calls (@facilpay/sdk/contracts) ──────┘
+         └────────────────────────── optional direct contract calls (@tropipay/sdk/contracts) ──────┘
 ```
 
 ## Features
@@ -84,38 +84,38 @@ The SDK wraps all of this in one typed client, so you don't have to write HTTP c
 - **API key authentication** with `fp_test_…` / `fp_live_…` keys and automatic environment detection.
 - **Automatic idempotency keys** on payment creation, so a retried request never charges twice.
 - **Webhook signature verification** (HMAC-SHA256, constant-time comparison) plus typed event payloads.
-- **Typed errors** (`FacilPayAuthenticationError`, `FacilPayRateLimitError`, …) carrying the request ID.
+- **Typed errors** (`TropiPayAuthenticationError`, `TropiPayRateLimitError`, …) carrying the request ID.
 - **Soroban contract bindings** for the `payment`, `escrow` and `refund` contracts, for apps that talk to the chain directly.
 - **Runs anywhere**: Node.js 18+, Bun, Deno, edge runtimes and the browser (publishable-key features only). Uses native `fetch`.
 - **Tree-shakeable ESM + CJS builds** with bundled type declarations.
 
 **Planned** (not yet implemented — see the linked tracking issues):
 
-- **Retries with exponential backoff** for network errors, `429` and `5xx` responses — [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71).
-- **Auto-pagination** helpers for list endpoints — [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71).
-- **Settlements, rates and currencies** resources — [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71).
+- **Retries with exponential backoff** for network errors, `429` and `5xx` responses — [#71](https://github.com/devzubby/tropi-pay/issues/71).
+- **Auto-pagination** helpers for list endpoints — [#71](https://github.com/devzubby/tropi-pay/issues/71).
+- **Settlements, rates and currencies** resources — [#71](https://github.com/devzubby/tropi-pay/issues/71).
 
 ## Installation
 
 ```bash
-npm install @facilpay/sdk
+npm install @tropipay/sdk
 # or
-yarn add @facilpay/sdk
+yarn add @tropipay/sdk
 # or
-pnpm add @facilpay/sdk
+pnpm add @tropipay/sdk
 ```
 
 ## Quick Start
 
 ```ts
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 
-const facilpay = new FacilPay({
-  apiKey: process.env.FACILPAY_API_KEY!, // fp_test_... or fp_live_...
+const tropipay = new TropiPay({
+  apiKey: process.env.TROPIPAY_API_KEY!, // fp_test_... or fp_live_...
 });
 
 // Create a payment
-const payment = await facilpay.payments.create({
+const payment = await tropipay.payments.create({
   amount: 49.99,
   currency: 'USD',
   description: 'Order #12345',
@@ -127,12 +127,12 @@ const payment = await facilpay.payments.create({
 console.log(payment.id, payment.status); // "…", "PENDING"
 
 // Get a QR code the customer can scan with a Stellar wallet
-const qr = await facilpay.payments.getQrCode(payment.id);
+const qr = await tropipay.payments.getQrCode(payment.id);
 ```
 
 ## Authentication
 
-Create API keys in the FacilPay dashboard or through `POST /v1/api-keys`. Keys come in two environments:
+Create API keys in the TropiPay dashboard or through `POST /v1/api-keys`. Keys come in two environments:
 
 | Prefix     | Environment | Moves real funds |
 | ---------- | ----------- | ---------------- |
@@ -142,15 +142,15 @@ Create API keys in the FacilPay dashboard or through `POST /v1/api-keys`. Keys c
 The SDK sends the key as `Authorization: ApiKey <key>`. Never ship a secret key to a browser or mobile app. Keep it on your server.
 
 ```ts
-const facilpay = new FacilPay({ apiKey: process.env.FACILPAY_API_KEY! });
+const tropipay = new TropiPay({ apiKey: process.env.TROPIPAY_API_KEY! });
 ```
 
 ## Configuration
 
 ```ts
-const facilpay = new FacilPay({
+const tropipay = new TropiPay({
   apiKey: 'fp_test_...',
-  baseUrl: 'https://api.facilpay.io', // override for self-hosted or local (http://localhost:3000)
+  baseUrl: 'https://api.tropipay.io', // override for self-hosted or local (http://localhost:3000)
   timeout: 30_000, // per-request timeout in ms
   fetch: customFetch, // bring your own fetch implementation
   headers: { 'X-Correlation-Id': 'checkout-service' },
@@ -161,14 +161,14 @@ const facilpay = new FacilPay({
 | Option       | Type                     | Default                   | Description                                     |
 | ------------ | ------------------------ | ------------------------- | ----------------------------------------------- |
 | `apiKey`     | `string`                 | —                         | **Required.** Your `fp_test_` or `fp_live_` key |
-| `baseUrl`    | `string`                 | `https://api.facilpay.io` | API origin. `/v1` is appended automatically     |
+| `baseUrl`    | `string`                 | `https://api.tropipay.io` | API origin. `/v1` is appended automatically     |
 | `timeout`    | `number`                 | `30000`                   | Request timeout in milliseconds                 |
 | `fetch`      | `typeof fetch`           | `globalThis.fetch`        | Custom fetch implementation                     |
 | `headers`    | `Record<string, string>` | `{}`                      | Extra headers sent with every request           |
 | `logger`     | `Logger`                 | `undefined`               | Receives request/response debug logs            |
 
 > [!NOTE]
-> `maxRetries` is **planned** and not yet part of the `FacilPay` constructor options — see [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71).
+> `maxRetries` is **planned** and not yet part of the `TropiPay` constructor options — see [#71](https://github.com/devzubby/tropi-pay/issues/71).
 
 See [docs/configuration.md](docs/configuration.md) for the full reference, including environment variables, custom `fetch` for proxies and edge runtimes.
 
@@ -178,7 +178,7 @@ See [docs/configuration.md](docs/configuration.md) for the full reference, inclu
 
 ```ts
 // Create (an Idempotency-Key is generated for you; pass your own to control retries)
-const payment = await facilpay.payments.create({
+const payment = await tropipay.payments.create({
   amount: 49.99,
   currency: 'USD',
   description: 'Order #12345',
@@ -188,19 +188,19 @@ const payment = await facilpay.payments.create({
 });
 
 // Retrieve a single payment
-const fetched = await facilpay.payments.retrieve(payment.id);
+const fetched = await tropipay.payments.retrieve(payment.id);
 
 // Get a QR code the customer can scan with a Stellar wallet
-const qr = await facilpay.payments.getQrCode(payment.id);
+const qr = await tropipay.payments.getQrCode(payment.id);
 ```
 
 > [!NOTE]
-> `payments.list` and `payments.retrieve` are **planned** and not yet exported by the SDK — see [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71). The `payments.create` and `payments.getQrCode` calls above reflect the current surface.
+> `payments.list` and `payments.retrieve` are **planned** and not yet exported by the SDK — see [#71](https://github.com/devzubby/tropi-pay/issues/71). The `payments.create` and `payments.getQrCode` calls above reflect the current surface.
 
 ### Payment Links
 
 ```ts
-const link = await facilpay.paymentLinks.create({
+const link = await tropipay.paymentLinks.create({
   amount: 49.99,
   currency: 'USD',
   description: 'Order #12345',
@@ -212,7 +212,7 @@ console.log(link.url);
 ### Refunds
 
 ```ts
-const refund = await facilpay.refunds.create({
+const refund = await tropipay.refunds.create({
   paymentId: payment.id,
   amount: 49.99,
   reason: 'Customer request',
@@ -222,19 +222,19 @@ const refund = await facilpay.refunds.create({
 ### Disputes
 
 ```ts
-const dispute = await facilpay.disputes.retrieve(disputeId);
+const dispute = await tropipay.disputes.retrieve(disputeId);
 ```
 
 ### Fees
 
 ```ts
-const fees = await facilpay.fees.retrieve();
+const fees = await tropipay.fees.retrieve();
 ```
 
 ### Recurring Payments
 
 ```ts
-const subscription = await facilpay.recurring.create({
+const subscription = await tropipay.recurring.create({
   amount: 9.99,
   currency: 'USD',
   interval: 'month',
@@ -245,31 +245,31 @@ const subscription = await facilpay.recurring.create({
 ### Webhooks
 
 ```ts
-import { verifyWebhookSignature } from '@facilpay/sdk';
+import { verifyWebhookSignature } from '@tropipay/sdk';
 
 const isValid = verifyWebhookSignature({
   payload: rawBody,
-  signature: req.headers['facilpay-signature'],
-  secret: process.env.FACILPAY_WEBHOOK_SECRET!,
+  signature: req.headers['tropipay-signature'],
+  secret: process.env.TROPIPAY_WEBHOOK_SECRET!,
 });
 ```
 
 ### Settlements, Rates & Currencies
 
 > [!NOTE]
-> The `settlements`, `rates` and `currencies` resources are **planned** and not yet implemented in `src/` — see [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71). The examples below describe the intended API and will not run against the current release.
+> The `settlements`, `rates` and `currencies` resources are **planned** and not yet implemented in `src/` — see [#71](https://github.com/devzubby/tropi-pay/issues/71). The examples below describe the intended API and will not run against the current release.
 
 ```ts
 // Planned — not yet available
-const settlements = await facilpay.settlements.list();
-const rate = await facilpay.rates.retrieve({ from: 'USD', to: 'USDC' });
-const currencies = await facilpay.currencies.list();
+const settlements = await tropipay.settlements.list();
+const rate = await tropipay.rates.retrieve({ from: 'USD', to: 'USDC' });
+const currencies = await tropipay.currencies.list();
 ```
 
 ### On-chain Contracts (Soroban)
 
 ```ts
-import { PaymentContract } from '@facilpay/sdk/contracts';
+import { PaymentContract } from '@tropipay/sdk/contracts';
 
 const contract = new PaymentContract({ /* … */ });
 ```
@@ -278,16 +278,16 @@ const contract = new PaymentContract({ /* … */ });
 
 ```ts
 import {
-  FacilPayAuthenticationError,
-  FacilPayRateLimitError,
-} from '@facilpay/sdk';
+  TropiPayAuthenticationError,
+  TropiPayRateLimitError,
+} from '@tropipay/sdk';
 
 try {
-  await facilpay.payments.create({ /* … */ });
+  await tropipay.payments.create({ /* … */ });
 } catch (err) {
-  if (err instanceof FacilPayAuthenticationError) {
+  if (err instanceof TropiPayAuthenticationError) {
     // bad or missing API key
-  } else if (err instanceof FacilPayRateLimitError) {
+  } else if (err instanceof TropiPayRateLimitError) {
     // back off and retry
   }
 }
@@ -298,19 +298,19 @@ try {
 Payment creation automatically sends an `Idempotency-Key` header. Pass your own to control retries:
 
 ```ts
-await facilpay.payments.create(
+await tropipay.payments.create(
   { amount: 49.99, currency: 'USD' },
   { idempotencyKey: 'order_12345' },
 );
 ```
 
 > [!NOTE]
-> Automatic retries with exponential backoff are **planned** and not yet implemented — see [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71).
+> Automatic retries with exponential backoff are **planned** and not yet implemented — see [#71](https://github.com/devzubby/tropi-pay/issues/71).
 
 ## Pagination
 
 > [!NOTE]
-> Auto-pagination helpers are **planned** and not yet implemented — see [#71](https://github.com/Facil-Pay/facilpay-sdk/issues/71). List endpoints currently return a single page.
+> Auto-pagination helpers are **planned** and not yet implemented — see [#71](https://github.com/devzubby/tropi-pay/issues/71). List endpoints currently return a single page.
 
 ## Test Mode
 
@@ -324,14 +324,14 @@ See [docs/](docs/) for framework-specific guides.
 
 ```text
 src/
-  client.ts        # FacilPay client
+  client.ts        # TropiPay client
   resources/       # REST resource wrappers
   index.ts         # public exports
 ```
 
 ## API Reference (OpenAPI)
 
-A machine-readable OpenAPI 3.1 specification of the FacilPay REST API lives at
+A machine-readable OpenAPI 3.1 specification of the TropiPay REST API lives at
 [`docs/openapi.yaml`](docs/openapi.yaml). It documents every public endpoint,
 its request/response schemas, authentication requirements, error responses
 and representative examples.
@@ -358,9 +358,9 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Related Repositories
 
-- [facilpay-api](https://github.com/Facil-Pay/facilpay-api)
-- [facilpay-contracts](https://github.com/Facil-Pay/facilpay-contracts)
-- [facilpay-frontend](https://github.com/Facil-Pay/facilpay-frontend)
+- [tropipay-api](https://github.com/devzubby/tropipay-api)
+- [tropipay-contracts](https://github.com/devzubby/tropipay-contracts)
+- [tropipay-frontend](https://github.com/devzubby/tropipay-frontend)
 
 ## License
 

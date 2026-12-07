@@ -5,9 +5,9 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const COMPOSE_FILE = resolve(__dirname, 'docker-compose.yml');
-const PROJECT_NAME = process.env.FACILPAY_IT_PROJECT ?? 'facilpay-sdk-it';
-const API_BASE_URL = process.env.FACILPAY_API_BASE_URL ?? 'http://localhost:4000';
-const API_KEY_ENV = 'FACILPAY_API_KEY';
+const PROJECT_NAME = process.env.TROPIPAY_IT_PROJECT ?? 'tropipay-sdk-it';
+const API_BASE_URL = process.env.TROPIPAY_API_BASE_URL ?? 'http://localhost:4000';
+const API_KEY_ENV = 'TROPIPAY_API_KEY';
 
 function compose(args: string[], options: { stdio?: 'inherit' | 'pipe' } = {}): string {
   return execFileSync('docker', ['compose', '-f', COMPOSE_FILE, '-p', PROJECT_NAME, ...args], {
@@ -29,7 +29,7 @@ async function waitForApi(timeoutMs = 120_000): Promise<void> {
     }
     await new Promise((r) => setTimeout(r, 1_000));
   }
-  throw new Error(`facilpay-api did not become healthy: ${String(lastError)}`);
+  throw new Error(`tropipay-api did not become healthy: ${String(lastError)}`);
 }
 
 async function registerUserAndCreateKey(): Promise<string> {
@@ -74,7 +74,7 @@ export async function setup(): Promise<void> {
 
   const apiKey = await registerUserAndCreateKey();
   process.env[API_KEY_ENV] = apiKey;
-  process.env.FACILPAY_API_BASE_URL = API_BASE_URL;
+  process.env.TROPIPAY_API_BASE_URL = API_BASE_URL;
 }
 
 export async function teardown(): Promise<void> {

@@ -1,4 +1,4 @@
-import { FacilPayValidationError } from '../core/errors';
+import { TropiPayValidationError } from '../core/errors';
 import type { BaseRequestOptions, HttpClient } from '../core/http';
 
 /** A single Stellar balance entry. */
@@ -110,17 +110,17 @@ function withTestMode(options?: StellarRequestOptions): BaseRequestOptions | und
 
 function validateTrustlineParams(params: TrustlineParams): void {
   if (!params || typeof params.assetCode !== 'string' || params.assetCode.length === 0) {
-    throw new FacilPayValidationError('`assetCode` is required.');
+    throw new TropiPayValidationError('`assetCode` is required.');
   }
   if (typeof params.issuer !== 'string' || params.issuer.length === 0) {
-    throw new FacilPayValidationError('`issuer` is required.');
+    throw new TropiPayValidationError('`issuer` is required.');
   }
 }
 
 /**
  * Stellar resource.
  *
- * Exposed as `facilpay.stellar`.
+ * Exposed as `tropipay.stellar`.
  */
 export class Stellar {
   constructor(
@@ -135,12 +135,12 @@ export class Stellar {
    *
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns One entry per asset held by the account.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const balances = await facilpay.stellar.balances();
+   * const balances = await tropipay.stellar.balances();
    * ```
    */
   balances(options?: StellarRequestOptions): Promise<StellarBalance[]> {
@@ -154,12 +154,12 @@ export class Stellar {
    *
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The available assets.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const assets = await facilpay.stellar.assets();
+   * const assets = await tropipay.stellar.assets();
    * ```
    */
   assets(options?: StellarRequestOptions): Promise<StellarAsset[]> {
@@ -174,13 +174,13 @@ export class Stellar {
    * @param params - Asset code and issuer of the trustline.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns Resolves once the trustline is added.
-   * @throws {FacilPayValidationError} When `assetCode` or `issuer` is missing (no request is sent).
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When `assetCode` or `issuer` is missing (no request is sent).
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.stellar.addTrustline({ assetCode: 'USDC', issuer: 'G...' });
+   * await tropipay.stellar.addTrustline({ assetCode: 'USDC', issuer: 'G...' });
    * ```
    */
   addTrustline(params: TrustlineParams, options?: StellarRequestOptions): Promise<void> {
@@ -196,13 +196,13 @@ export class Stellar {
    * @param params - Asset code and issuer of the trustline.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns Resolves once the trustline is removed.
-   * @throws {FacilPayValidationError} When `assetCode` or `issuer` is missing (no request is sent).
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When `assetCode` or `issuer` is missing (no request is sent).
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.stellar.removeTrustline({ assetCode: 'USDC', issuer: 'G...' });
+   * await tropipay.stellar.removeTrustline({ assetCode: 'USDC', issuer: 'G...' });
    * ```
    */
   removeTrustline(params: TrustlineParams, options?: StellarRequestOptions): Promise<void> {
@@ -221,12 +221,12 @@ export class Stellar {
    * @param params - Optional status, asset, date range and paging filters.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The matching transactions.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const transactions = await facilpay.stellar.transactions({ status: 'pending' });
+   * const transactions = await tropipay.stellar.transactions({ status: 'pending' });
    * ```
    */
   transactions(
@@ -250,13 +250,13 @@ export class Stellar {
    * @param params - Signature and optional signer public key.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The transaction with its updated signature count.
-   * @throws {FacilPayValidationError} When `id` or `signature` is missing (no request is sent).
-   * @throws {FacilPayAPIError} When the transaction does not exist (`404`) or the signature is rejected.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When `id` or `signature` is missing (no request is sent).
+   * @throws {TropiPayAPIError} When the transaction does not exist (`404`) or the signature is rejected.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.stellar.signTransaction('tx_123', { signature: '...' });
+   * await tropipay.stellar.signTransaction('tx_123', { signature: '...' });
    * ```
    */
   signTransaction(
@@ -265,10 +265,10 @@ export class Stellar {
     options?: StellarRequestOptions,
   ): Promise<StellarTransaction> {
     if (!id || typeof id !== 'string') {
-      throw new FacilPayValidationError('`id` is required.');
+      throw new TropiPayValidationError('`id` is required.');
     }
     if (!params || typeof params.signature !== 'string' || params.signature.length === 0) {
-      throw new FacilPayValidationError('`signature` is required.');
+      throw new TropiPayValidationError('`signature` is required.');
     }
     return this.http.post<StellarTransaction>(
       `/v1/stellar/transactions/${encodeURIComponent(id)}/sign`,
@@ -284,12 +284,12 @@ export class Stellar {
    *
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The network mode, e.g. `testnet` or `mainnet`.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const { mode } = await facilpay.stellar.mode();
+   * const { mode } = await tropipay.stellar.mode();
    * ```
    */
   mode(options?: StellarRequestOptions): Promise<StellarMode> {
@@ -300,20 +300,20 @@ export class Stellar {
    * Fund a Stellar address on testnet.
    *
    * Only available with a test key. Calling this with a live (`fp_live_`) key
-   * throws a {@link FacilPayValidationError} without making a request.
+   * throws a {@link TropiPayValidationError} without making a request.
    *
    * `POST /v1/stellar/fund-testnet`
    *
    * @param params - Address to fund.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The funded address and the funding transaction hash.
-   * @throws {FacilPayValidationError} When called with a live key or without an `address`.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When called with a live key or without an `address`.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.stellar.fundTestnet({ address: 'G...' });
+   * await tropipay.stellar.fundTestnet({ address: 'G...' });
    * ```
    */
   fundTestnet(
@@ -321,12 +321,12 @@ export class Stellar {
     options?: StellarRequestOptions,
   ): Promise<FundTestnetResponse> {
     if (this.apiKey && this.apiKey.startsWith(LIVE_KEY_PREFIX)) {
-      throw new FacilPayValidationError(
+      throw new TropiPayValidationError(
         '`fundTestnet` is only available with a test key; live keys cannot fund testnet accounts.',
       );
     }
     if (!params || typeof params.address !== 'string' || params.address.length === 0) {
-      throw new FacilPayValidationError('`address` is required.');
+      throw new TropiPayValidationError('`address` is required.');
     }
     return this.http.post<FundTestnetResponse>(
       '/v1/stellar/fund-testnet',

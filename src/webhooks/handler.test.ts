@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
 import { createWebhookHandler } from './handler';
 import { generateTestHeader } from './verify';
-import type { FacilPayEvent, PaymentCompletedEvent, RefundIssuedEvent } from './events';
+import type { TropiPayEvent, PaymentCompletedEvent, RefundIssuedEvent } from './events';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -15,7 +15,7 @@ function sign(body: string, secret = SECRET): string {
   return createHmac('sha256', secret).update(body).digest('hex');
 }
 
-function makeEvent<T extends FacilPayEvent>(partial: T): string {
+function makeEvent<T extends TropiPayEvent>(partial: T): string {
   return JSON.stringify(partial);
 }
 
@@ -71,7 +71,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      headers: { 'x-facilpay-signature': sign(PAYMENT_COMPLETED_BODY) },
+      headers: { 'x-tropipay-signature': sign(PAYMENT_COMPLETED_BODY) },
     });
 
     const res = await handler(req);
@@ -95,7 +95,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      headers: { 'x-facilpay-signature': sign(PAYMENT_COMPLETED_BODY) },
+      headers: { 'x-tropipay-signature': sign(PAYMENT_COMPLETED_BODY) },
     });
 
     const res = await handler(req);
@@ -110,7 +110,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      // no x-facilpay-signature header
+      // no x-tropipay-signature header
     });
 
     const res = await handler(req);
@@ -123,7 +123,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      headers: { 'x-facilpay-signature': sign(PAYMENT_COMPLETED_BODY, 'wrong_secret') },
+      headers: { 'x-tropipay-signature': sign(PAYMENT_COMPLETED_BODY, 'wrong_secret') },
     });
 
     const res = await handler(req);
@@ -138,7 +138,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: tampered,
-      headers: { 'x-facilpay-signature': originalSig },
+      headers: { 'x-tropipay-signature': originalSig },
     });
 
     const res = await handler(req);
@@ -158,7 +158,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      headers: { 'x-facilpay-signature': sign(PAYMENT_COMPLETED_BODY) },
+      headers: { 'x-tropipay-signature': sign(PAYMENT_COMPLETED_BODY) },
     });
 
     const res = await handler(req);
@@ -176,7 +176,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      headers: { 'x-facilpay-signature': sign(PAYMENT_COMPLETED_BODY, OLD_SECRET) },
+      headers: { 'x-tropipay-signature': sign(PAYMENT_COMPLETED_BODY, OLD_SECRET) },
     });
 
     const res = await handler(req);
@@ -194,7 +194,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: REFUND_ISSUED_BODY,
-      headers: { 'x-facilpay-signature': sign(REFUND_ISSUED_BODY) },
+      headers: { 'x-tropipay-signature': sign(REFUND_ISSUED_BODY) },
     });
 
     const res = await handler(req);
@@ -212,7 +212,7 @@ describe('createWebhookHandler — Fetch adapter', () => {
     const req = new Request('https://example.com/webhooks', {
       method: 'POST',
       body: PAYMENT_COMPLETED_BODY,
-      headers: { 'x-facilpay-signature': generateTestHeader(PAYMENT_COMPLETED_BODY, SECRET) },
+      headers: { 'x-tropipay-signature': generateTestHeader(PAYMENT_COMPLETED_BODY, SECRET) },
     });
 
     const res = await handler(req);
@@ -229,10 +229,10 @@ function makeExpressContext(body: string | Buffer, signature?: string) {
   const statusMock = vi.fn().mockReturnValue({ json: vi.fn() });
   const req = {
     body,
-    headers: signature ? { 'x-facilpay-signature': signature } : {},
+    headers: signature ? { 'x-tropipay-signature': signature } : {},
     get: (name: string) => {
       const lower = name.toLowerCase();
-      return lower === 'x-facilpay-signature' ? signature : undefined;
+      return lower === 'x-tropipay-signature' ? signature : undefined;
     },
   };
   const res = {

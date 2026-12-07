@@ -1,13 +1,13 @@
 /**
- * Base error for all FacilPay SDK errors.
+ * Base error for all TropiPay SDK errors.
  */
-export class FacilPayError extends Error {
+export class TropiPayError extends Error {
   /** Machine-readable error code, when the throw site provides one. */
   public readonly code?: string;
 
   constructor(message: string, options?: { code?: string }) {
     super(message);
-    this.name = 'FacilPayError';
+    this.name = 'TropiPayError';
     this.code = options?.code;
     Object.setPrototypeOf(this, new.target.prototype);
   }
@@ -17,13 +17,13 @@ export class FacilPayError extends Error {
  * Thrown when client-side validation rejects parameters before any request
  * is made (e.g. malformed idempotency keys or invalid resource arguments).
  */
-export class FacilPayValidationError extends FacilPayError {
+export class TropiPayValidationError extends TropiPayError {
   /** Machine-readable failure code, when available. */
   public readonly code?: string;
 
   constructor(message: string, options?: { code?: string }) {
     super(message, options);
-    this.name = 'FacilPayValidationError';
+    this.name = 'TropiPayValidationError';
     this.code = options?.code;
     Object.setPrototypeOf(this, new.target.prototype);
   }
@@ -33,13 +33,13 @@ export class FacilPayValidationError extends FacilPayError {
  * Thrown when the SDK cannot reach the API (network failure, DNS error,
  * or a request that exceeded its configured timeout).
  */
-export class FacilPayConnectionError extends FacilPayError {
+export class TropiPayConnectionError extends TropiPayError {
   /** The underlying cause, when available (e.g. the original AbortError). */
   public readonly cause?: unknown;
 
-  constructor(message = 'Failed to connect to the FacilPay API', cause?: unknown) {
+  constructor(message = 'Failed to connect to the TropiPay API', cause?: unknown) {
     super(message);
-    this.name = 'FacilPayConnectionError';
+    this.name = 'TropiPayConnectionError';
     this.cause = cause;
   }
 }
@@ -48,10 +48,10 @@ export class FacilPayConnectionError extends FacilPayError {
  * Thrown when a webhook signature is missing, malformed, or does not match
  * the expected HMAC digest for the provided secret(s).
  */
-export class FacilPaySignatureVerificationError extends FacilPayError {
+export class TropiPaySignatureVerificationError extends TropiPayError {
   constructor(message: string) {
     super(message);
-    this.name = 'FacilPaySignatureVerificationError';
+    this.name = 'TropiPaySignatureVerificationError';
     Object.setPrototypeOf(this, new.target.prototype);
   }
 }
@@ -59,7 +59,7 @@ export class FacilPaySignatureVerificationError extends FacilPayError {
 /**
  * Thrown when the API responds with a non-2xx status code.
  */
-export class FacilPayAPIError extends FacilPayError {
+export class TropiPayAPIError extends TropiPayError {
   public readonly status: number;
   public readonly requestId?: string;
   public readonly correlationId?: string;
@@ -75,7 +75,7 @@ export class FacilPayAPIError extends FacilPayError {
     },
   ) {
     super(message);
-    this.name = 'FacilPayAPIError';
+    this.name = 'TropiPayAPIError';
     this.status = options.status;
     this.requestId = options.requestId;
     this.correlationId = options.correlationId;

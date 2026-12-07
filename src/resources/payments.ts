@@ -1,4 +1,4 @@
-import { FacilPayValidationError } from '../errors';
+import { TropiPayValidationError } from '../errors';
 import type { HttpClient, RequestOptions } from '../http';
 import type { Payment, Refund } from '../types';
 
@@ -141,7 +141,7 @@ export interface PaymentsRequestOptions extends BaseRequestOptions {
 /**
  * Payments resource.
  *
- * Exposed as `facilpay.payments`.
+ * Exposed as `tropipay.payments`.
  */
 export class Payments {
   constructor(private readonly http: HttpClient) {}
@@ -157,13 +157,13 @@ export class Payments {
    * @param params - Amount, currency and optional payment details.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The created payment.
-   * @throws {FacilPayValidationError} When the parameters fail client-side validation (no request is sent).
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `422` idempotency key reused with a different body).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When the parameters fail client-side validation (no request is sent).
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `422` idempotency key reused with a different body).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const payment = await facilpay.payments.create({
+   * const payment = await tropipay.payments.create({
    *   amount: 10.5,
    *   currency: 'EUR',
    *   description: 'Order #1234',
@@ -183,12 +183,12 @@ export class Payments {
    * @param id - Payment id.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The payment.
-   * @throws {FacilPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const payment = await facilpay.payments.retrieve('pay_123');
+   * const payment = await tropipay.payments.retrieve('pay_123');
    * ```
    */
   retrieve(id: string, options?: PaymentsRequestOptions): Promise<Payment> {
@@ -206,12 +206,12 @@ export class Payments {
    * @param params - Optional status, date range, paging and sorting filters.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns A page of payments.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const page = await facilpay.payments.list({ status: 'succeeded', limit: 20 });
+   * const page = await tropipay.payments.list({ status: 'succeeded', limit: 20 });
    * ```
    */
   list(
@@ -232,12 +232,12 @@ export class Payments {
    * @param id - Payment id.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The cancelled payment.
-   * @throws {FacilPayAPIError} When the payment does not exist (`404`) or can no longer be cancelled (`409`).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment does not exist (`404`) or can no longer be cancelled (`409`).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const payment = await facilpay.payments.cancel('pay_123');
+   * const payment = await tropipay.payments.cancel('pay_123');
    * ```
    */
   cancel(id: string, options?: PaymentsRequestOptions): Promise<Payment> {
@@ -257,13 +257,13 @@ export class Payments {
    * @param params - Optional refund amount and reason.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The created refund.
-   * @throws {FacilPayValidationError} When the refund amount is not greater than 0 (no request is sent).
-   * @throws {FacilPayAPIError} When the payment does not exist (`404`) or the refund is rejected (`409`).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When the refund amount is not greater than 0 (no request is sent).
+   * @throws {TropiPayAPIError} When the payment does not exist (`404`) or the refund is rejected (`409`).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const refund = await facilpay.payments.refund('pay_123', { amount: 5 });
+   * const refund = await tropipay.payments.refund('pay_123', { amount: 5 });
    * ```
    */
   refund(
@@ -272,7 +272,7 @@ export class Payments {
     options?: PaymentsRequestOptions,
   ): Promise<Refund> {
     if (params?.amount !== undefined && params.amount <= 0) {
-      throw new FacilPayValidationError('Refund amount must be greater than 0');
+      throw new TropiPayValidationError('Refund amount must be greater than 0');
     }
     return this.http.post<Refund>(
       `/v1/payments/${encodeURIComponent(id)}/refund`,
@@ -289,8 +289,8 @@ export class Payments {
    * @param params - Optional status, date range and merchant filters.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The raw CSV payload.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    */
   export(
     params?: ExportPaymentsParams,
@@ -310,8 +310,8 @@ export class Payments {
    * @param id - Payment id.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The payment timeline.
-   * @throws {FacilPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    */
   timeline(id: string, options?: PaymentsRequestOptions): Promise<PaymentTimeline> {
     return this.http.get<PaymentTimeline>(
@@ -328,8 +328,8 @@ export class Payments {
    * @param id - Payment id.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The generated invoice.
-   * @throws {FacilPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    */
   invoice(id: string, options?: PaymentsRequestOptions): Promise<PaymentInvoice> {
     return this.http.post<PaymentInvoice>(
@@ -347,8 +347,8 @@ export class Payments {
    * @param token - Public invoice token.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The invoice.
-   * @throws {FacilPayAPIError} When the invoice does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the invoice does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    */
   publicInvoice(token: string, options?: PaymentsRequestOptions): Promise<PaymentInvoice> {
     return this.http.get<PaymentInvoice>(
@@ -365,9 +365,9 @@ export class Payments {
    * @param payments - Payments to create.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The per-item results of the bulk request.
-   * @throws {FacilPayValidationError} When any item fails client-side validation (no request is sent).
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayValidationError} When any item fails client-side validation (no request is sent).
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    */
   createBulk(
     payments: CreatePaymentParams[],
@@ -391,8 +391,8 @@ export class Payments {
    * @param id - Payment id.
    * @param options - Per-request options; set `testMode: true` to send `x-test-mode: true`.
    * @returns The QR code image as a binary payload.
-   * @throws {FacilPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the payment does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    */
   getQrCode(
     id: string,
@@ -418,29 +418,29 @@ function withTestMode(options?: PaymentsRequestOptions): RequestOptions {
 
 function validateCreatePaymentParams(params: CreatePaymentParams): void {
   if (typeof params.amount !== 'number' || Number.isNaN(params.amount) || params.amount < 0.01) {
-    throw new FacilPayValidationError('amount must be a number >= 0.01');
+    throw new TropiPayValidationError('amount must be a number >= 0.01');
   }
   if (typeof params.currency !== 'string' || params.currency.length !== 3) {
-    throw new FacilPayValidationError('currency must be a 3-character ISO 4217 code');
+    throw new TropiPayValidationError('currency must be a 3-character ISO 4217 code');
   }
   if (params.description !== undefined && params.description.length > 500) {
-    throw new FacilPayValidationError('description must be at most 500 characters');
+    throw new TropiPayValidationError('description must be at most 500 characters');
   }
   if (params.metadata !== undefined) {
     const entries = Object.entries(params.metadata);
     if (entries.length > 20) {
-      throw new FacilPayValidationError('metadata must have at most 20 entries');
+      throw new TropiPayValidationError('metadata must have at most 20 entries');
     }
     for (const [, value] of entries) {
       if (typeof value !== 'string' || value.length > 500) {
-        throw new FacilPayValidationError('metadata values must be strings of at most 500 characters');
+        throw new TropiPayValidationError('metadata values must be strings of at most 500 characters');
       }
     }
   }
   if (params.splits !== undefined) {
     const total = params.splits.reduce((sum, split) => sum + split.percentage, 0);
     if (Math.abs(total - 100) > 0.001) {
-      throw new FacilPayValidationError('splits percentages must sum to 100');
+      throw new TropiPayValidationError('splits percentages must sum to 100');
     }
   }
 }

@@ -1,13 +1,13 @@
 # Webhook Signature Verification
 
-FacilPay sends webhooks to your configured endpoints to notify you about events like payments, refunds, and disputes. Since webhooks can be spoofed, you must verify the `X-FacilPay-Signature` header before processing any event.
+TropiPay sends webhooks to your configured endpoints to notify you about events like payments, refunds, and disputes. Since webhooks can be spoofed, you must verify the `X-TropiPay-Signature` header before processing any event.
 
-The SDK provides the `@facilpay/sdk/webhooks` module for signature verification:
+The SDK provides the `@tropipay/sdk/webhooks` module for signature verification:
 
 ```ts
-import { Webhooks } from '@facilpay/sdk';
+import { Webhooks } from '@tropipay/sdk';
 // or
-import { Webhooks, constructEvent } from '@facilpay/sdk';
+import { Webhooks, constructEvent } from '@tropipay/sdk';
 ```
 
 ## Framework-Specific Setup
@@ -18,15 +18,15 @@ Express needs the raw request body for signature verification. Use `express.raw(
 
 ```ts
 import express from 'express';
-import { Webhooks, constructEvent } from '@facilpay/sdk';
+import { Webhooks, constructEvent } from '@tropipay/sdk';
 
 const app = express();
 
 // WARNING: Use express.raw() for the webhook route - not express.json()
-app.post('/webhooks/facilpay', express.raw({ type: 'application/json' }), async (req, res) => {
-  const signature = req.get('X-FacilPay-Signature');
+app.post('/webhooks/tropipay', express.raw({ type: 'application/json' }), async (req, res) => {
+  const signature = req.get('X-TropiPay-Signature');
   if (!signature) {
-    return res.status(400).send('Missing X-FacilPay-Signature header');
+    return res.status(400).send('Missing X-TropiPay-Signature header');
   }
 
   try {
@@ -58,10 +58,10 @@ In Next.js App Router, use `req.text()` to get the raw body:
 
 ```ts
 import { NextResponse } from 'next/server';
-import { constructEvent } from '@facilpay/sdk';
+import { constructEvent } from '@tropipay/sdk';
 
 export async function POST(req: Request) {
-  const signature = req.headers.get('X-FacilPay-Signature');
+  const signature = req.headers.get('X-TropiPay-Signature');
   if (!signature) {
     return NextResponse.json({ error: 'Missing signature' }, { status: 400 });
   }
@@ -93,12 +93,12 @@ export async function POST(req: Request) {
 
 ```ts
 import Fastify from 'fastify';
-import { constructEvent } from '@facilpay/sdk';
+import { constructEvent } from '@tropipay/sdk';
 
 const fastify = Fastify();
 
-fastify.post('/webhooks/facilpay', async (request, reply) => {
-  const signature = request.headers['x-facilpay-signature'];
+fastify.post('/webhooks/tropipay', async (request, reply) => {
+  const signature = request.headers['x-tropipay-signature'];
   if (!signature) {
     return reply.status(400).send('Missing signature');
   }
@@ -123,12 +123,12 @@ Hono and Cloudflare Workers use the Web Crypto API. The SDK automatically falls 
 
 ```ts
 import { Hono } from 'hono';
-import { constructEvent } from '@facilpay/sdk';
+import { constructEvent } from '@tropipay/sdk';
 
 const app = new Hono();
 
-app.post('/webhooks/facilpay', async (c) => {
-  const signature = c.req.header('X-FacilPay-Signature');
+app.post('/webhooks/tropipay', async (c) => {
+  const signature = c.req.header('X-TropiPay-Signature');
   if (!signature) {
     return c.text('Missing signature', 400);
   }
@@ -158,7 +158,7 @@ export default app;
 When rotating webhook secrets, you may have multiple active secrets during the transition period. The SDK supports passing an array of secrets:
 
 ```ts
-import { constructEvent } from '@facilpay/sdk';
+import { constructEvent } from '@tropipay/sdk';
 
 // Support both old and new secrets during rotation
 const secrets = [
@@ -173,10 +173,10 @@ The SDK checks each secret in order and accepts the webhook if any secret produc
 
 ## Timestamp Tolerance
 
-FacilPay includes a signed timestamp to prevent replay attacks. You can enforce a tolerance window:
+TropiPay includes a signed timestamp to prevent replay attacks. You can enforce a tolerance window:
 
 ```ts
-import { constructEvent } from '@facilpay/sdk';
+import { constructEvent } from '@tropipay/sdk';
 
 const event = await constructEvent(
   rawBody,
@@ -188,14 +188,14 @@ const event = await constructEvent(
 );
 ```
 
-If the timestamp is outside the tolerance window, the SDK throws a `FacilPaySignatureVerificationError` with the message "Webhook timestamp is outside the allowed tolerance."
+If the timestamp is outside the tolerance window, the SDK throws a `TropiPaySignatureVerificationError` with the message "Webhook timestamp is outside the allowed tolerance."
 
 ## Replay Protection
 
 The signed timestamp combined with the unique event ID provides replay protection. Store processed event IDs in your database and reject duplicates:
 
 ```ts
-import { constructEvent } from '@facilpay/sdk';
+import { constructEvent } from '@tropipay/sdk';
 
 async function processWebhook(rawBody: string, signature: string, secret: string) {
   const event = await constructEvent(rawBody, signature, secret);
@@ -231,7 +231,7 @@ Webhook events are idempotent — the same event is never sent twice with a diff
 3. **Implementing idempotency keys** for critical operations
 
 ```ts
-async function handleEvent(event: FacilPayEvent) {
+async function handleEvent(event: TropiPayEvent) {
   await db.$transaction(async (tx) => {
     // Double-check no duplicate processing
     const existing = await tx.webhookEvent.findUnique({
@@ -471,11 +471,11 @@ Sent when you validate your webhook endpoint in the dashboard.
 Use type narrowing to handle different event types:
 
 ```ts
-import { constructEvent, isEventType } from '@facilpay/sdk';
-import type { FacilPayEvent } from '@facilpay/sdk';
+import { constructEvent, isEventType } from '@tropipay/sdk';
+import type { TropiPayEvent } from '@tropipay/sdk';
 
 async function handleWebhook(payload: string, signature: string, secret: string) {
-  const event = await constructEvent<FacilPayEvent>(payload, signature, secret);
+  const event = await constructEvent<TropiPayEvent>(payload, signature, secret);
   
   // Using type guards
   if (isEventType(event, 'payment.completed')) {
@@ -514,18 +514,18 @@ async function handleWebhook(payload: string, signature: string, secret: string)
 
 ## Error Handling
 
-The SDK throws `FacilPaySignatureVerificationError` for various failure cases:
+The SDK throws `TropiPaySignatureVerificationError` for various failure cases:
 
 ```ts
-import { constructEvent, FacilPaySignatureVerificationError } from '@facilpay/sdk';
+import { constructEvent, TropiPaySignatureVerificationError } from '@tropipay/sdk';
 
 try {
   const event = await constructEvent(rawBody, signature, secret);
 } catch (err) {
-  if (err instanceof FacilPaySignatureVerificationError) {
+  if (err instanceof TropiPaySignatureVerificationError) {
     switch (err.code) {
       case 'E_MISSING_HEADER':
-        // Missing X-FacilPay-Signature header
+        // Missing X-TropiPay-Signature header
         break;
       case 'E_MALFORMED_HEADER':
         // Malformed signature header

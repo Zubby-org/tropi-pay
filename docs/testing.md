@@ -1,11 +1,11 @@
 # Testing & Local Development
 
-This guide covers how to work with FacilPay in test mode, run the local
+This guide covers how to work with TropiPay in test mode, run the local
 integration stack, mock the SDK in your own test suite, and debug requests.
 
 ## Test keys vs. live keys
 
-FacilPay issues two kinds of API keys:
+TropiPay issues two kinds of API keys:
 
 | Prefix     | Mode   | Where it can be used            |
 | ---------- | ------ | ------------------------------- |
@@ -18,9 +18,9 @@ the client reports `client.isTestMode === true`. A `fp_live_` key routes to the
 production base URL.
 
 ```ts
-import { FacilPay } from "facilpay";
+import { TropiPay } from "tropipay";
 
-const client = new FacilPay({ apiKey: process.env.FACILPAY_API_KEY! });
+const client = new TropiPay({ apiKey: process.env.TROPIPAY_API_KEY! });
 
 if (client.isTestMode) {
   console.log("Running against the sandbox");
@@ -49,7 +49,7 @@ The stack exposes:
 Point the SDK at it by overriding the base URL:
 
 ```ts
-const client = new FacilPay({
+const client = new TropiPay({
   apiKey: "fp_test_local",
   baseUrl: "http://localhost:4010",
 });
@@ -69,7 +69,7 @@ import { setupServer } from "msw/node";
 import { http, HttpResponse } from "msw";
 
 const server = setupServer(
-  http.post("https://api.facilpay.test/v1/charges", () =>
+  http.post("https://api.tropipay.test/v1/charges", () =>
     HttpResponse.json({ id: "ch_test_123", status: "succeeded" }),
   ),
 );
@@ -85,7 +85,7 @@ The client accepts a `fetch` implementation, which is handy for lightweight
 unit tests:
 
 ```ts
-const client = new FacilPay({
+const client = new TropiPay({
   apiKey: "fp_test_123",
   fetch: async () =>
     new Response(JSON.stringify({ id: "ch_test_123" }), {
@@ -113,10 +113,10 @@ signature-verification code runs unchanged.
 
 ## Debug logging
 
-Set `FACILPAY_LOG=debug` to emit request/response logs to stderr:
+Set `TROPIPAY_LOG=debug` to emit request/response logs to stderr:
 
 ```bash
-FACILPAY_LOG=debug node ./scripts/smoke.js
+TROPIPAY_LOG=debug node ./scripts/smoke.js
 ```
 
 Debug output includes the HTTP method, URL, status, and timing. Sensitive

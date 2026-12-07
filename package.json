@@ -1,7 +1,7 @@
 {
-  "name": "@facilpay/sdk",
+  "name": "@tropipay/sdk",
   "version": "0.1.0",
-  "description": "Official TypeScript SDK for the FacilPay API and Soroban contracts",
+  "description": "Official TypeScript SDK for the TropiPay API and Soroban contracts",
   "type": "module",
   "sideEffects": false,
   "license": "MIT",

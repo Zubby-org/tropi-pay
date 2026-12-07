@@ -1,5 +1,5 @@
 /**
- * Payment-related types for the FacilPay SDK.
+ * Payment-related types for the TropiPay SDK.
  *
  * These mirror the API's `CreatePaymentDto` and payment response shapes so the
  * `Payments` resource can be strongly typed end to end.
@@ -14,7 +14,7 @@ export interface PaymentSplit {
 }
 
 /**
- * Parameters accepted by `facilpay.payments.create`.
+ * Parameters accepted by `tropipay.payments.create`.
  *
  * Mirrors the API `CreatePaymentDto`.
  */
@@ -69,7 +69,7 @@ export interface Payment {
   updatedAt: string;
 }
 
-/** Filters accepted by `facilpay.payments.list`. */
+/** Filters accepted by `tropipay.payments.list`. */
 export interface ListPaymentsParams {
   status?: PaymentStatus;
   /** ISO 8601 lower bound (inclusive) on the creation date. */

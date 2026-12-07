@@ -1,5 +1,5 @@
 import { HttpClient, type HttpClientOptions } from './core/http';
-import { FacilPayError } from './core/errors';
+import { TropiPayError } from './core/errors';
 import { ApiKeysResource } from './resources/api-keys';
 import { CurrenciesResource } from './resources/currencies';
 import { DisputesResource } from './resources/disputes';
@@ -11,9 +11,9 @@ import { SettlementsResource } from './resources/settlements';
 import { Stellar } from './resources/stellar';
 import { WebhooksResource } from './resources/webhooks';
 
-export type FacilPayEnvironment = 'test' | 'live';
+export type TropiPayEnvironment = 'test' | 'live';
 
-export interface FacilPayOptions extends HttpClientOptions {
+export interface TropiPayOptions extends HttpClientOptions {
   apiKey?: string;
   /**
    * Base URL for hosted payment-link checkout pages, used by
@@ -23,11 +23,11 @@ export interface FacilPayOptions extends HttpClientOptions {
 }
 
 /**
- * Per-client overrides accepted by `facilpay.withOptions()`. Only the
+ * Per-client overrides accepted by `tropipay.withOptions()`. Only the
  * listed fields are overridable; everything else is inherited from the
  * parent client.
  */
-export interface FacilPayOverrideOptions {
+export interface TropiPayOverrideOptions {
   timeout?: number;
   maxRetries?: number;
   apiKey?: string;
@@ -37,40 +37,40 @@ export interface FacilPayOverrideOptions {
 const TEST_KEY_PREFIX = 'fp_test_';
 const LIVE_KEY_PREFIX = 'fp_live_';
 
-function resolveApiKey(options: FacilPayOptions): string {
+function resolveApiKey(options: TropiPayOptions): string {
   const provided = options.apiKey;
   if (provided !== undefined && provided !== null && provided !== '') {
     return provided;
   }
   if (typeof process !== 'undefined' && process.env) {
-    const fromEnv = process.env.FACILPAY_API_KEY;
+    const fromEnv = process.env.TROPIPAY_API_KEY;
     if (fromEnv) {
       return fromEnv;
     }
   }
-  throw new FacilPayError(
-    'Missing API key. Provide `apiKey` in the FacilPay constructor options or set the FACILPAY_API_KEY environment variable.',
+  throw new TropiPayError(
+    'Missing API key. Provide `apiKey` in the TropiPay constructor options or set the TROPIPAY_API_KEY environment variable.',
   );
 }
 
-function detectEnvironment(apiKey: string): FacilPayEnvironment {
+function detectEnvironment(apiKey: string): TropiPayEnvironment {
   if (apiKey.startsWith(TEST_KEY_PREFIX)) {
     return 'test';
   }
   if (apiKey.startsWith(LIVE_KEY_PREFIX)) {
     return 'live';
   }
-  throw new FacilPayError(
+  throw new TropiPayError(
     'Invalid API key. Expected a key starting with "fp_test_" or "fp_live_".',
   );
 }
 
-function validateOptions(options: FacilPayOptions): void {
+function validateOptions(options: TropiPayOptions): void {
   const { timeout, maxRetries, baseUrl } = options;
 
   if (timeout !== undefined) {
     if (typeof timeout !== 'number' || !Number.isFinite(timeout) || timeout <= 0) {
-      throw new FacilPayError(
+      throw new TropiPayError(
         `Invalid \`timeout\` option: expected a positive number of milliseconds, received ${String(timeout)}.`,
       );
     }
@@ -78,7 +78,7 @@ function validateOptions(options: FacilPayOptions): void {
 
   if (maxRetries !== undefined) {
     if (typeof maxRetries !== 'number' || !Number.isInteger(maxRetries) || maxRetries < 0) {
-      throw new FacilPayError(
+      throw new TropiPayError(
         `Invalid \`maxRetries\` option: expected a non-negative integer, received ${String(maxRetries)}.`,
       );
     }
@@ -92,24 +92,24 @@ function validateOptions(options: FacilPayOptions): void {
       protocol = undefined;
     }
     if (protocol !== 'http:' && protocol !== 'https:') {
-      throw new FacilPayError(
-        `Invalid \`baseUrl\` option: expected an absolute http(s) URL such as "https://api.facilpay.io", received "${String(baseUrl)}".`,
+      throw new TropiPayError(
+        `Invalid \`baseUrl\` option: expected an absolute http(s) URL such as "https://api.tropipay.io", received "${String(baseUrl)}".`,
       );
     }
   }
 
   if (options.fetch !== undefined && typeof options.fetch !== 'function') {
-    throw new FacilPayError('Invalid `fetch` option: expected a fetch-compatible function.');
+    throw new TropiPayError('Invalid `fetch` option: expected a fetch-compatible function.');
   }
 
   if (options.fetch === undefined && typeof globalThis.fetch !== 'function') {
-    throw new FacilPayError(
-      'No `fetch` implementation found. This runtime does not provide a global `fetch`; pass one via the `fetch` option (e.g. `new FacilPay({ fetch: nodeFetch })`) or upgrade to Node.js 18+.',
+    throw new TropiPayError(
+      'No `fetch` implementation found. This runtime does not provide a global `fetch`; pass one via the `fetch` option (e.g. `new TropiPay({ fetch: nodeFetch })`) or upgrade to Node.js 18+.',
     );
   }
 }
 
-export class FacilPay {
+export class TropiPay {
   readonly http: HttpClient;
   readonly payments: Payments;
   readonly paymentLinks: PaymentLinksResource;
@@ -121,14 +121,14 @@ export class FacilPay {
   readonly webhooks: WebhooksResource;
   readonly apiKeys: ApiKeysResource;
   readonly stellar: Stellar;
-  readonly environment: FacilPayEnvironment;
+  readonly environment: TropiPayEnvironment;
   readonly isTestMode: boolean;
 
   #apiKey: string;
   #liveWarningLogged = false;
-  #options: FacilPayOptions;
+  #options: TropiPayOptions;
 
-  constructor(options: FacilPayOptions = {}) {
+  constructor(options: TropiPayOptions = {}) {
     validateOptions(options);
     const apiKey = resolveApiKey(options);
     const environment = detectEnvironment(apiKey);
@@ -174,8 +174,8 @@ export class FacilPay {
    * client is never mutated. When `apiKey` changes, the environment is
    * re-detected from the new key.
    */
-  withOptions(overrides: FacilPayOverrideOptions = {}): FacilPay {
-    const nextOptions: FacilPayOptions = {
+  withOptions(overrides: TropiPayOverrideOptions = {}): TropiPay {
+    const nextOptions: TropiPayOptions = {
       ...this.#options,
       apiKey: this.#apiKey,
     };
@@ -196,7 +196,7 @@ export class FacilPay {
       };
     }
 
-    return new FacilPay(nextOptions);
+    return new TropiPay(nextOptions);
   }
 
   #warnLiveKeyInBrowser(): void {
@@ -205,7 +205,7 @@ export class FacilPay {
     }
     this.#liveWarningLogged = true;
     console.warn(
-      '[facilpay] A live API key (fp_live_) is being used in a browser environment. Live keys should only be used from trusted server-side code.',
+      '[tropipay] A live API key (fp_live_) is being used in a browser environment. Live keys should only be used from trusted server-side code.',
     );
   }
 
@@ -214,7 +214,7 @@ export class FacilPay {
   }
 
   toString(): string {
-    return `FacilPay { environment: '${this.environment}' }`;
+    return `TropiPay { environment: '${this.environment}' }`;
   }
 
   /** Prevents `util.inspect` from leaking the key or auth headers. */
@@ -222,7 +222,7 @@ export class FacilPay {
     return this.toString();
   }
 
-  toJSON(): { environment: FacilPayEnvironment; isTestMode: boolean } {
+  toJSON(): { environment: TropiPayEnvironment; isTestMode: boolean } {
     return { environment: this.environment, isTestMode: this.isTestMode };
   }
 }

@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { createHmac } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { verifySignature, constructEvent } from './verify';
-import { FacilPaySignatureVerificationError } from '../errors';
+import { TropiPaySignatureVerificationError } from '../errors';
 
 const SECRET = 'whsec_test_secret_123';
 const OLD_SECRET = 'whsec_old_secret_456';
@@ -40,29 +40,29 @@ describe('webhook signature verification', () => {
     const header = hmacHex(PAYLOAD, SECRET);
     const tampered = PAYLOAD.replace('succeeded', 'failed');
     expect(() => verifySignature(tampered, header, SECRET)).toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
     expect(constructEvent(tampered, header, SECRET)).rejects.toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
   });
 
   it('rejects a wrong secret', () => {
     const header = hmacHex(PAYLOAD, SECRET);
     expect(() => verifySignature(PAYLOAD, header, 'whsec_wrong')).toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
     expect(constructEvent(PAYLOAD, header, 'whsec_wrong')).rejects.toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
   });
 
   it('rejects a missing signature header', () => {
     expect(() => verifySignature(PAYLOAD, '', SECRET)).toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
     expect(constructEvent(PAYLOAD, '', SECRET)).rejects.toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
   });
 
@@ -70,11 +70,11 @@ describe('webhook signature verification', () => {
     const now = Math.floor(Date.now() / 1000);
     const header = `t=${now - 600},v1=${hmacHex(PAYLOAD, SECRET)}`;
     expect(() => verifySignature(PAYLOAD, header, SECRET, { tolerance: 300 })).toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
     expect(
       constructEvent(PAYLOAD, header, SECRET, { tolerance: 300 }),
-    ).rejects.toThrow(FacilPaySignatureVerificationError);
+    ).rejects.toThrow(TropiPaySignatureVerificationError);
   });
 
   it('accepts a fresh timestamp within tolerance', () => {
@@ -95,7 +95,7 @@ describe('webhook signature verification', () => {
     const valid = hmacHex(PAYLOAD, SECRET);
     const flipped = valid.slice(0, -1) + (valid.endsWith('0') ? '1' : '0');
     expect(() => verifySignature(PAYLOAD, flipped, SECRET)).toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
   });
 
@@ -104,7 +104,7 @@ describe('webhook signature verification', () => {
     const header = `v1=${zeros},v1=${hmacHex(PAYLOAD, SECRET)}`;
     expect(verifySignature(PAYLOAD, header, SECRET)).toBe(true);
     expect(() => verifySignature(PAYLOAD, `v1=${zeros}`, SECRET)).toThrow(
-      FacilPaySignatureVerificationError,
+      TropiPaySignatureVerificationError,
     );
   });
 });

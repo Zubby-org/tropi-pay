@@ -158,7 +158,7 @@ describe('SettlementsResource', () => {
     expect(settlement.net).toBeUndefined();
   });
 
-  it('retrieve throws a FacilPayAPIError with status 404 for a missing settlement', async () => {
+  it('retrieve throws a TropiPayAPIError with status 404 for a missing settlement', async () => {
     const settlements = createResource();
 
     await expect(settlements.retrieve('stl_missing')).rejects.toMatchObject({

@@ -1,7 +1,7 @@
 /**
  * Generated API schema map (checked-in stub).
  *
- * The full map is regenerated from the facilpay-api OpenAPI document via
+ * The full map is regenerated from the tropipay-api OpenAPI document via
  * `npm run generate:types` into `./generated.ts`. This stub keeps module
  * resolution and offline builds working; regeneration overwrites it with the
  * complete schema-derived definitions.

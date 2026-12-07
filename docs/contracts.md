@@ -1,6 +1,6 @@
 # Stellar Contract Integration
 
-The FacilPay SDK provides bindings for interacting with FacilPay's Soroban smart contracts on the Stellar network. This module enables you to create payments, process installments, and manage payment lifecycles directly through Stellar contracts.
+The TropiPay SDK provides bindings for interacting with TropiPay's Soroban smart contracts on the Stellar network. This module enables you to create payments, process installments, and manage payment lifecycles directly through Stellar contracts.
 
 ## Installation
 
@@ -9,13 +9,13 @@ The FacilPay SDK provides bindings for interacting with FacilPay's Soroban smart
 The contracts module requires `@stellar/stellar-sdk` as a peer dependency. Install it alongside the SDK:
 
 ```bash
-npm install @facilpay/sdk @stellar/stellar-sdk
+npm install @tropipay/sdk @stellar/stellar-sdk
 ```
 
 Or with peer dependencies allowed to be missing:
 
 ```bash
-npm install @facilpay/sdk
+npm install @tropipay/sdk
 npm install @stellar/stellar-sdk --save-peer
 ```
 
@@ -28,7 +28,7 @@ If you're using TypeScript, the types will be included automatically. The contra
 Configure the contract with your target network:
 
 ```ts
-import { PaymentContract, type FacilPayNetwork } from '@facilpay/sdk/contracts';
+import { PaymentContract, type TropiPayNetwork } from '@tropipay/sdk/contracts';
 
 const contract = new PaymentContract({
   contractId: 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4', // Your contract ID
@@ -63,7 +63,7 @@ const contract = new PaymentContract({
 
 The contract ID follows the format `C...` (C address). You can obtain it:
 
-1. **From the FacilPay dashboard** — Navigate to Settings > Contracts
+1. **From the TropiPay dashboard** — Navigate to Settings > Contracts
 2. **From deployment output** — When deploying via `soroban contract deploy`
 3. **From the API** — Call `GET /v1/contracts` to list deployed contracts
 
@@ -74,7 +74,7 @@ The contract methods return **unsigned transactions** that must be signed by the
 ### Creating a Payment
 
 ```ts
-import { PaymentContract } from '@facilpay/sdk/contracts';
+import { PaymentContract } from '@tropipay/sdk/contracts';
 
 const contract = new PaymentContract({
   contractId: 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4',
@@ -166,7 +166,7 @@ try {
   console.log('Status:', result.status);
   console.log('Result:', result.result);
 } catch (error) {
-  if (error instanceof FacilPayContractError) {
+  if (error instanceof TropiPayContractError) {
     console.error('Contract error:', error.name, error.code);
   } else {
     throw error;
@@ -199,17 +199,17 @@ const result = await contract.submit(signedXdr);
 
 ## Testnet Funding
 
-For testing, you can fund Stellar testnet accounts through the FacilPay API:
+For testing, you can fund Stellar testnet accounts through the TropiPay API:
 
 ```ts
-import { FacilPay } from '@facilpay/sdk';
+import { TropiPay } from '@tropipay/sdk';
 
-const facilpay = new FacilPay({
+const tropipay = new TropiPay({
   apiKey: 'fp_test_...', // Test key only
 });
 
 // Fund a testnet account with 10,000 XLM
-const response = await facilpay.stellar.fundTestnet({
+const response = await tropipay.stellar.fundTestnet({
   address: 'GABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890',
 });
 
@@ -224,7 +224,7 @@ console.log('Transaction hash:', response.hash);
 For testing, create accounts on testnet:
 1. Use [Stellar Laboratory](https://laboratory.stellar.org/) to generate a keypair
 2. Fund via [Stellar Testnet Friendbot](https://friendbot.stellar.org)
-3. Or use FacilPay's `fundTestnet()` if you have a test API key
+3. Or use TropiPay's `fundTestnet()` if you have a test API key
 
 ## Common Errors
 
@@ -262,7 +262,7 @@ The contract will return error code **6** (`TokenNotAllowed`) if the customer do
 try {
   const payment = await contract.getPayment(1n, sourceAddress);
 } catch (error) {
-  if (error instanceof FacilPayContractError) {
+  if (error instanceof TropiPayContractError) {
     // Handle contract errors
     switch (error.code) {
       case 2:
@@ -293,7 +293,7 @@ try {
 
 ## Amount Precision
 
-FacilPay contracts use **7 decimal places** for amounts. Convert between human-readable and contract values:
+TropiPay contracts use **7 decimal places** for amounts. Convert between human-readable and contract values:
 
 ```ts
 const TOKENS_PER_XLM = 10_000_000n;
@@ -312,17 +312,17 @@ console.log(fromContractAmount(100_0000000n)); // 100
 
 ## Error Handling
 
-The SDK provides `FacilPayContractError` with readable error names:
+The SDK provides `TropiPayContractError` with readable error names:
 
 ```ts
-import { PaymentContract, FacilPayContractError } from '@facilpay/sdk/contracts';
+import { PaymentContract, TropiPayContractError } from '@tropipay/sdk/contracts';
 
 const contract = new PaymentContract({ ... });
 
 try {
   const payment = await contract.getPayment(1n, source);
 } catch (error) {
-  if (error instanceof FacilPayContractError) {
+  if (error instanceof TropiPayContractError) {
     console.log('Error name:', error.name);    // e.g., "PaymentNotFound"
     console.log('Error code:', error.code);    // e.g., 2
     console.log('Error message:', error.message);
@@ -333,7 +333,7 @@ try {
 ## Full Example: Create and Process Payment
 
 ```ts
-import { PaymentContract } from '@facilpay/sdk/contracts';
+import { PaymentContract } from '@tropipay/sdk/contracts';
 
 // Initialize contract
 const contract = new PaymentContract({

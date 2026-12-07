@@ -6,7 +6,7 @@ import {
   type ConstructEventOptions,
   type WebhookPayload,
 } from '../webhooks/verify';
-import type { FacilPayEvent, WebhookEventType } from '../webhooks/events';
+import type { TropiPayEvent, WebhookEventType } from '../webhooks/events';
 
 /**
  * Supported webhook event names.
@@ -128,13 +128,13 @@ export class WebhooksResource {
    * @param params - HTTPS URL and subscribed events.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The registered endpoint, including its signing `secret`.
-   * @throws {FacilPayAPIError} When the API rejects the request (e.g. `422` invalid URL).
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request (e.g. `422` invalid URL).
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const endpoint = await facilpay.webhooks.create({
-   *   url: 'https://example.com/webhooks/facilpay',
+   * const endpoint = await tropipay.webhooks.create({
+   *   url: 'https://example.com/webhooks/tropipay',
    *   events: ['payment.succeeded'],
    * });
    * ```
@@ -155,12 +155,12 @@ export class WebhooksResource {
    *
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The registered endpoints.
-   * @throws {FacilPayAPIError} When the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const endpoints = await facilpay.webhooks.list();
+   * const endpoints = await tropipay.webhooks.list();
    * ```
    */
   list(options?: ResourceRequestOptions): Promise<WebhookEndpoint[]> {
@@ -179,12 +179,12 @@ export class WebhooksResource {
    * @param id - Webhook endpoint id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The webhook endpoint.
-   * @throws {FacilPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const endpoint = await facilpay.webhooks.retrieve('wh_123');
+   * const endpoint = await tropipay.webhooks.retrieve('wh_123');
    * ```
    */
   retrieve(id: string, options?: ResourceRequestOptions): Promise<WebhookEndpoint> {
@@ -207,12 +207,12 @@ export class WebhooksResource {
    * @param params - Optional paging, status, event type and `since` filters.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns A page of delivery attempts.
-   * @throws {FacilPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const { data } = await facilpay.webhooks.listDeliveries('wh_123', { status: 'failed' });
+   * const { data } = await tropipay.webhooks.listDeliveries('wh_123', { status: 'failed' });
    * ```
    */
   listDeliveries(
@@ -240,12 +240,12 @@ export class WebhooksResource {
    * @param params - Optional `since` (ISO 8601) lower bound for failed deliveries.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The number of retried deliveries and their retry results.
-   * @throws {FacilPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * const { retried } = await facilpay.webhooks.retryFailedDeliveries('wh_123', {
+   * const { retried } = await tropipay.webhooks.retryFailedDeliveries('wh_123', {
    *   since: '2024-01-01T00:00:00Z',
    * });
    * ```
@@ -272,12 +272,12 @@ export class WebhooksResource {
    * @param params - Fields to change.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns The updated webhook endpoint.
-   * @throws {FacilPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.webhooks.update('wh_123', { isActive: false });
+   * await tropipay.webhooks.update('wh_123', { isActive: false });
    * ```
    */
   update(
@@ -301,12 +301,12 @@ export class WebhooksResource {
    * @param id - Webhook endpoint id.
    * @param options - Per-request options (headers, idempotency key, signal, timeout, ...).
    * @returns Resolves once the endpoint is deleted.
-   * @throws {FacilPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
-   * @throws {FacilPayConnectionError} When the API cannot be reached or the request times out.
+   * @throws {TropiPayAPIError} When the webhook endpoint does not exist (`404`) or the API rejects the request.
+   * @throws {TropiPayConnectionError} When the API cannot be reached or the request times out.
    *
    * @example
    * ```ts
-   * await facilpay.webhooks.delete('wh_123');
+   * await tropipay.webhooks.delete('wh_123');
    * ```
    */
   delete(id: string, options?: ResourceRequestOptions): Promise<void> {

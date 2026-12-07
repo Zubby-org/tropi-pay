@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { PaymentsResource } from './payments';
-import { FacilPayValidationError } from '../core/errors';
+import { TropiPayValidationError } from '../core/errors';
 import type { HttpClient } from '../core/http';
 
 describe('PaymentsResource', () => {
@@ -37,13 +37,13 @@ describe('PaymentsResource', () => {
   });
 });
 
-describe('FacilPayValidationError', () => {
+describe('TropiPayValidationError', () => {
   it('has the expected name, code and instanceof chain', () => {
-    const error = new FacilPayValidationError('invalid input');
+    const error = new TropiPayValidationError('invalid input');
 
-    expect(error).toBeInstanceOf(FacilPayValidationError);
+    expect(error).toBeInstanceOf(TropiPayValidationError);
     expect(error).toBeInstanceOf(Error);
-    expect(error.name).toBe('FacilPayValidationError');
+    expect(error.name).toBe('TropiPayValidationError');
     expect(error.code).toBe('validation_error');
     expect(error.message).toBe('invalid input');
   });

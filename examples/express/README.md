@@ -1,10 +1,10 @@
 # Express QR Checkout
 
-Creates a test payment, displays its PNG QR code, and verifies FacilPay webhook signatures against the untouched request body.
+Creates a test payment, displays its PNG QR code, and verifies TropiPay webhook signatures against the untouched request body.
 
 ## Run
 
-Start a local `facilpay-api` on port 4000, then configure the API key and webhook secret:
+Start a local `tropipay-api` on port 4000, then configure the API key and webhook secret:
 
 ```sh
 cp .env.example .env
@@ -13,6 +13,6 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3001>. The page creates a new USD 19.99 test payment and renders its QR code. Configure your local API to deliver webhooks to `http://localhost:3001/webhooks/facilpay`.
+Open <http://localhost:3001>. The page creates a new USD 19.99 test payment and renders its QR code. Configure your local API to deliver webhooks to `http://localhost:3001/webhooks/tropipay`.
 
 The webhook route is registered before `express.json()` and uses `express.raw({ type: 'application/json' })`. Signature verification must receive `req.body` as a `Buffer`, not parsed JSON.

@@ -1,23 +1,23 @@
-import { FacilPay } from './client';
+import { TropiPay } from './client';
 import {
-  FacilPayAPIError,
-  FacilPayConnectionError,
-  FacilPayError,
-  FacilPaySignatureVerificationError,
-  FacilPayValidationError,
+  TropiPayAPIError,
+  TropiPayConnectionError,
+  TropiPayError,
+  TropiPaySignatureVerificationError,
+  TropiPayValidationError,
 } from './core/errors';
 import { VERSION } from './core/version';
 
 export {
-  FacilPay,
-  FacilPayAPIError,
-  FacilPayConnectionError,
-  FacilPayError,
-  FacilPaySignatureVerificationError,
-  FacilPayValidationError,
+  TropiPay,
+  TropiPayAPIError,
+  TropiPayConnectionError,
+  TropiPayError,
+  TropiPaySignatureVerificationError,
+  TropiPayValidationError,
   VERSION,
 };
-export type { FacilPayOptions, Environment } from './client';
+export type { TropiPayOptions, Environment } from './client';
 export type { Logger } from './core/http';
 
 // Every resource module, including its parameter and response types, so
@@ -54,7 +54,7 @@ export type {
 } from './webhooks/handler';
 export type {
   DisputeOpenedEvent,
-  FacilPayEvent,
+  TropiPayEvent,
   PaymentCompletedEvent,
   PaymentCreatedEvent,
   PaymentExpiredEvent,
@@ -69,9 +69,9 @@ export type {
   WebhookEventType,
 } from './webhooks/events';
 
-// Soroban contract bindings live behind the separate `@facilpay/sdk/contracts`
+// Soroban contract bindings live behind the separate `@tropipay/sdk/contracts`
 // entry point so REST-only consumers never pull in `@stellar/stellar-sdk`.
 // The contracts entry point is resolved via the package `exports` map and is
 // intentionally NOT re-exported here.
 
-export default FacilPay;
+export default TropiPay;

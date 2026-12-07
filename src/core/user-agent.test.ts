@@ -21,6 +21,6 @@ describe('HttpClient version headers', () => {
     const headers = new Headers(init.headers);
     expect(headers.get('User-Agent')).toBe(clientUserAgent());
     expect(headers.get('User-Agent')).toContain(VERSION);
-    expect(headers.get('X-FacilPay-Client')).toBe(clientUserAgent());
+    expect(headers.get('X-TropiPay-Client')).toBe(clientUserAgent());
   });
 });
