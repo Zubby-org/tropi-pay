@@ -1,13 +1,6 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Tropi-Pay/tropipay-frontend/main/app/branding/logo/horizontal/tropipay-horizontal-logo.png" alt="TropiPay" width="320" />
-</p>
+# TropiPay SDK
 
-<h1 align="center">TropiPay SDK</h1>
-
-<p align="center">
-  Easily integrate crypto payments into your app.<br/>
-  The official TypeScript/JavaScript SDK for the <a href="https://github.com/devzubby/tropipay-api">TropiPay API</a> and the TropiPay <a href="https://github.com/devzubby/tropipay-contracts">Soroban smart contracts</a> on Stellar.
-</p>
+The TypeScript/JavaScript client for the [TropiPay API](https://github.com/devzubby/tropipay-api) and its [Soroban smart contracts](https://github.com/devzubby/tropipay-contracts) on Stellar. The SDK provides a typed interface for payment operations, webhook verification, and direct contract calls.
 
 <p align="center">
   <img alt="Status" src="https://img.shields.io/badge/status-pre--release-orange" />
@@ -77,6 +70,10 @@ The SDK wraps all of this in one typed client, so you don't have to write HTTP c
          │                                                                                          ▲
          └────────────────────────── optional direct contract calls (@tropipay/sdk/contracts) ──────┘
 ```
+
+### Value to the Stellar community
+
+For Stellar application developers, the SDK demonstrates how a merchant payment workflow can connect a typed application client with Soroban contracts. It brings common integration tasks—API authentication, idempotency, webhook signature checks, and contract helpers—into one TypeScript package. The SDK is still in pre-release development and has not been published to npm; review the current implementation and its documented limitations before adopting it.
 
 ## Features
 
